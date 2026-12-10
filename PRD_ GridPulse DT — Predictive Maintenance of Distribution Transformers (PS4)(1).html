@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD: GridPulse DT — Predictive Maintenance of Distribution Transformers (PS4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tier 3 Utilitarian · Technical PRD | Answer-first engineering hero | Executive Verdict -> Product Scope (What/Why/How) -> SDLC & Architecture Decisions (Agile, Modular Monolith, Backend Language, Docker vs Podman) -> Software Architecture SVG -> Free Open-Source AI Stack (GitHub & Hugging Face) -> Database Strategy & ERD/Schema SVG -> Data Flow Diagram (DFD Level 1) SVG -> MVP Execution Roadmap | Space Grotesk + IBM Plex Sans + IBM Plex Mono | Crisp Gallery White (#FFFFFF) + Deep Slate Cobalt (#1D4ED8 / #1E3A8A) + Teal Emerald (#059669 / #065F46) | 0px radius | 3 inline engineering SVGs + 3 open tables */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --band-bg: #F4F6F9;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 92px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.sec-s {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  font-size: 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  background: #F1F5F9;
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Hero */
+.hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-left {
+  grid-column: 1 / 9;
+}
+
+.deck {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.52;
+  color: var(--mute);
+  max-width: 64ch;
+}
+
+.hero-spec {
+  grid-column: 9 / 13;
+  border-left: 1px solid var(--hair);
+  padding-left: 22px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-k {
+  color: var(--mute);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+.spec-v {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Open Multi-Column Strips (0 cards) */
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 20px;
+}
+
+.col-accent {
+  border-top: 3px solid var(--accent);
+  padding-top: 14px;
+}
+
+.col-muted {
+  border-top: 3px solid var(--hair);
+  padding-top: 14px;
+}
+
+.col-teal {
+  border-top: 3px solid var(--accent-2);
+  padding-top: 14px;
+}
+
+/* Asymmetric Split */
+.asym-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.asym-left {
+  grid-column: 1 / 5;
+}
+
+.asym-right {
+  grid-column: 5 / 13;
+}
+
+/* Full-bleed band (Max 1) */
+.band {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 50px var(--pad-x);
+  background: var(--band-bg);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Open Tables (Max 3) */
+.table-wrap {
+  margin-top: 20px;
+  overflow: visible;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+.pick-yes {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.pick-alt {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+/* Figures & SVGs */
+figure {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 72ch;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+  max-width: 82ch;
+}
+
+svg.diag {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.node-g {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+svg.diag:hover .node-g {
+  opacity: 0.72;
+}
+
+svg.diag .node-g:hover {
+  opacity: 1;
+}
+
+/* Lists */
+ul.clean, ol.clean {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+ul.clean li, ol.clean li {
+  margin-bottom: 8px;
+  color: var(--ink2);
+  font-size: 15px;
+}
+
+/* Code / SQL Block */
+pre.sql-block {
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  background: #F8FAFC;
+  border-left: 3px solid var(--accent);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+/* Pull Quote */
+blockquote.pull {
+  margin: 36px 0 0;
+  padding: 18px 0 18px 26px;
+  border-left: 4px solid var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--ink);
+  max-width: 48ch;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+  .hero-left, .hero-spec, .asym-left, .asym-right {
+    grid-column: 1 / -1;
+  }
+  .hero-spec {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 16px;
+    margin-top: 20px;
+  }
+  .three-col, .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .three-col, .two-col { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- HERO: ANSWER-FIRST PRD HEADER -->
+  <header class="hero">
+    <div class="hero-left">
+      <h1>Product Requirements Document: Predictive Maintenance of Distribution Transformers (PS4)</h1>
+      <p class="deck">Complete software engineering, AI/ML, database, and DevOps blueprint for building a hackathon-winning, software-first Distribution Transformer (DT) Health &amp; Crew Dispatch SaaS—using Agile delivery, a Modular Monolith architecture, PostgreSQL + TimescaleDB, Docker, and a 100% free open-source AI stack.</p>
+    </div>
+    <div class="hero-spec">
+      <div class="spec-row"><span class="spec-k">SDLC Model</span><span class="spec-v">Iterative Agile</span></div>
+      <div class="spec-row"><span class="spec-k">Architecture</span><span class="spec-v">Modular Monolith</span></div>
+      <div class="spec-row"><span class="spec-k">Primary Backend</span><span class="spec-v">Python (FastAPI)</span></div>
+      <div class="spec-row"><span class="spec-k">Database</span><span class="spec-v">PostgreSQL + TimescaleDB</span></div>
+      <div class="spec-row"><span class="spec-k">Containers</span><span class="spec-v">Docker Compose</span></div>
+      <div class="spec-row"><span class="spec-k">AI Cost</span><span class="spec-v">₹0 (100% Open Source)</span></div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: PROBLEM, SOLUTION, WHAT, WHY, HOW -->
+  <section class="sec-s">
+    <h2>Product foundation: what you are building, why it matters, and how it works</h2>
+    <p class="measure"><strong>Problem Statement (PS4):</strong> Use maintenance history, unstructured lineman work notes, and electrical loading logs to rank the Distribution Transformers (DTs) most at risk of breakdown in the coming 30–90 days, and give DISCOM maintenance teams a prioritized, actionable list of what to inspect first.</p>
+
+    <div class="three-col">
+      <div class="col-accent">
+        <h3>Why Build This (Business Case)</h3>
+        <p>India suffers roughly <strong>1.3 million DT failures annually</strong> (~10% failure rate vs. 1–2% globally), with DTs routinely overloaded by 30–40%. Utilities already hold loading logs and repair histories in disconnected spreadsheets and registers, yet still run transformers to catastrophic burnout—paying ₹1.5–4 lakh per emergency swap plus regulatory outage penalties.</p>
+      </div>
+      <div class="col-teal">
+        <h3>What You Will Build (MVP Scope)</h3>
+        <p>A cloud-ready <strong>DT Health &amp; Crew Dispatch SaaS</strong> with five core software modules: (1) Batch CSV/API Data Ingestion, (2) Hinglish/Abbreviation Work-Note NLP Fault Extractor, (3) 30/60/90-Day Survival Risk &amp; SHAP Explainability Engine, (4) Ranked Crew Dispatch &amp; Inspection Checklist UI, and (5) an IoT-ready HTTP/MQTT endpoint for Phase 2 ESP32 sensors.</p>
+      </div>
+      <div class="col-muted">
+        <h3>How You Will Build It</h3>
+        <p>Start <strong>100% software-first</strong> on historical/masked utility datasets so you deliver Day-1 ROI without waiting for hardware procurement. Train fast, CPU-friendly tabular + survival models fused with NLP fault tags, expose ranked work orders via REST APIs, and render an operational dispatch console for sub-division engineers.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Core Functional Requirements (FR)</h3>
+        <ul class="clean">
+          <li><strong>FR-1 Multi-Source Ingestion:</strong> Upload and validate DT asset master CSVs, 15-minute/hourly loading time-series, historical failure logs, and free-text maintenance work notes with automatic schema &amp; anomaly checks.</li>
+          <li><strong>FR-2 Work-Note Fault Extraction:</strong> Parse raw Indian lineman shorthand (<code>DTR</code>, <code>HT fuse</code>, <code>oil leak</code>, <code>AB switch</code>, <code>bushing spark</code>, <code>jumper loose</code>) into 12 standardized fault categories and a numerical text-severity score.</li>
+          <li><strong>FR-3 Predictive Risk Ranking:</strong> Compute 30-, 60-, and 90-day failure probability scores (0–100) per DT, classify into Critical / High / Watch / Healthy bands, and rank every DT within each sub-division.</li>
+          <li><strong>FR-4 Explainable Root Cause (XAI):</strong> Display the top 3 concrete risk drivers per DT (e.g., <em>"19 days &gt;92% load, 2 unresolved oil-leak notes, 24% R-Y-B phase unbalance"</em>) alongside estimated avoided replacement cost (₹).</li>
+          <li><strong>FR-5 Prioritized Crew Dispatch:</strong> Auto-generate targeted field inspection checklists (earthing test, oil dielectric check, phase rebalancing) and track work-order closure feedback to retrain the model.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Non-Functional Requirements (NFR)</h3>
+        <ul class="clean">
+          <li><strong>NFR-1 Inference Latency:</strong> Batch-score 10,000 DTs in under 60 seconds on a standard 4-vCPU cloud server (no GPU required for core scoring).</li>
+          <li><strong>NFR-2 Imbalanced &amp; Censored Data Resilience:</strong> Maintain high Recall@Top-10% (capturing &ge;65% of actual failures inside the top 10% ranked DTs) even when failures represent only 5–10% of records.</li>
+          <li><strong>NFR-3 Zero-API-Cost Privacy:</strong> All NLP and ML inference runs locally inside your container—no sensitive DISCOM consumer or grid data leaves the server to paid third-party LLM APIs.</li>
+          <li><strong>NFR-4 Phase-2 IoT Extensibility:</strong> The loading hypertable accepts both historical CSV rows and live 5-second/15-minute JSON payloads from your ESP32 + PZEM-004T MVP kit with zero schema changes.</li>
+          <li><strong>NFR-5 Reproducible Deployment:</strong> Single <code>docker compose up</code> spins up Backend, ML Worker, PostgreSQL/TimescaleDB, Redis, and Frontend cleanly on any laptop or cloud VM.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ENGINEERING DECISIONS (SDLC, ARCHITECTURE, LANGUAGE, CONTAINERS) -->
+  <section class="sec-s">
+    <h2>Engineering decisions: SDLC, architecture, backend language, and containers</h2>
+    <p class="measure">Hackathon and MVP teams fail when they over-engineer infrastructure (microservices, Kubernetes, Rust) instead of shipping model accuracy and field usability. Every architectural choice below optimizes for <strong>maximum build speed today</strong> with a <strong>clean upgrade path for utility scale tomorrow</strong>.</p>
+
+    <!-- TABLE 1: ENGINEERING DECISIONS -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Decision Area</th>
+            <th>Recommended Choice</th>
+            <th>Why This Wins for PS4 MVP</th>
+            <th>When to Revisit (Phase 2 Scale)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SDLC Model</strong></td>
+            <td class="pick-yes">Iterative Agile (1-Week / 48-Hr Sprints)</td>
+            <td>DISCOM data is dirty and unpredictable. <strong>Waterfall</strong> breaks on day 1 when missing timestamps or Hinglish notes force feature redesigns. <strong>Pure Spiral</strong> adds heavy formal risk-cycle overhead that slows small teams. Agile lets you ship a working end-to-end vertical slice first, then iterate on NLP and survival accuracy.</td>
+            <td>Adopt <strong>Hybrid Agile + Spiral</strong> when deploying physical Phase-2 IoT sensors onto live 11 kV poles (safety &amp; hardware risk cycles).</td>
+          </tr>
+          <tr>
+            <td><strong>System Architecture</strong></td>
+            <td class="pick-yes">Modular Monolith</td>
+            <td>Strict internal module boundaries (<code>ingestion</code>, <code>nlp</code>, <code>risk_ml</code>, <code>dispatch</code>, <code>iot</code>) inside one codebase and one database. Avoids <strong>Microservices</strong> tax (distributed debugging, gRPC boilerplate, network latency) while staying far cleaner than a tangled spaghetti <strong>Monolith</strong>.</td>
+            <td>Peel off <code>iot_gateway</code> as a standalone service only when ingesting &gt;50,000 live smart DT meters per minute.</td>
+          </tr>
+          <tr>
+            <td><strong>Backend Language</strong></td>
+            <td class="pick-yes">Python (FastAPI)<br><span class="pick-alt">+ Optional Go IoT Ingest</span></td>
+            <td><strong>Python (FastAPI)</strong> gives async I/O, automatic OpenAPI docs, and direct zero-serialization calls to LightGBM, SHAP, and Hugging Face in one language. <strong>Go</strong> is phenomenal for high-concurrency IoT WebSocket/MQTT fan-in, so add a tiny Go ingest microservice <em>only</em> if you want to showcase Phase-2 concurrency. <strong>Skip Rust for MVP:</strong> Rust's borrow-checker slows iteration 3&times; with zero hackathon scoring advantage for a 30–90 day risk SaaS.</td>
+            <td>Use <strong>Go</strong> for the 100k-device MQTT telemetry broker/ingestor; use <strong>Rust</strong> only for bare-metal ESP32-S3 edge firmware or sub-10 ms protection relays.</td>
+          </tr>
+          <tr>
+            <td><strong>Containerization</strong></td>
+            <td class="pick-yes">Docker + Docker Compose</td>
+            <td>Universal tooling, instant cloud deployment (Render, Railway, AWS, GCP), and zero friction when sharing containers across teammates during a hackathon.</td>
+            <td>Swap to <strong>Podman</strong> (rootless, daemonless) for PSU/government DISCOM on-premise RHEL servers—zero rewrite needed because both use standard OCI <code>Dockerfile</code>s.</td>
+          </tr>
+          <tr>
+            <td><strong>Database &amp; Cache</strong></td>
+            <td class="pick-yes">PostgreSQL 16 + TimescaleDB + PostGIS + Redis</td>
+            <td>One unified ACID database handles relational asset/work-order tables, compressed 15-minute loading time-series (TimescaleDB hypertables), GIS map coordinates (PostGIS), and NLP/SHAP metadata (<code>JSONB</code>). <strong>Redis</strong> caches ranked dashboards and queues batch ML runs.</td>
+            <td>Add Read Replicas + TimescaleDB continuous aggregates + ClickHouse only if scaling to multi-state billion-row telemetry.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SOFTWARE ARCHITECTURE DIAGRAM -->
+  <section class="sec-s">
+    <h2>Software architecture: Modular Monolith with an isolated ML worker and IoT-ready lane</h2>
+    <p class="measure">Notice how clean the separation of concerns is: the React/Next.js frontend talks strictly to the FastAPI Modular Monolith REST API; heavy NLP + Survival Scoring runs asynchronously via a Redis-backed worker so the UI never freezes; and all structured, time-series, and spatial state lands in a single PostgreSQL + TimescaleDB engine.</p>
+
+    <figure>
+      <div class="fig-title">Modular Monolith architecture isolates heavy ML scoring and future Go/MQTT IoT ingestion around a unified TimescaleDB core</div>
+      <svg class="diag" viewBox="0 0 740 440" role="img" aria-label="Software Architecture Diagram for PS4 showing Client Layer, Modular Monolith API, Async AI Worker, PostgreSQL TimescaleDB, Redis, and Phase 2 IoT Gateway">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A" />
+          </marker>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46" />
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Clients (Top) -->
+        <g class="node-g">
+          <title>DISCOM Web Portal (Next.js / React + Tailwind + Leaflet GIS) for Sub-Division Engineers</title>
+          <rect x="20" y="16" width="210" height="58" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <text x="125" y="40" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Engineer Dispatch Web UI</text>
+          <text x="125" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">React / Next.js + Leaflet</text>
+        </g>
+
+        <g class="node-g">
+          <title>Mobile PWA for Field Linemen to close work orders and log voice/text maintenance notes</title>
+          <rect x="265" y="16" width="210" height="58" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <text x="370" y="40" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Field Lineman Mobile PWA</text>
+          <text x="370" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Checklists + Work Notes</text>
+        </g>
+
+        <g class="node-g">
+          <title>Phase 2 IoT Hardware Edge: ESP32 + PZEM-004T + DS18B20 + JSN-SR04T streaming via MQTT/HTTP</title>
+          <rect x="510" y="16" width="210" height="58" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="615" y="40" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#065F46">Phase 2: ESP32 IoT Nodes</text>
+          <text x="615" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46">MQTT / HTTPS Telemetry</text>
+        </g>
+
+        <!-- Arrows from Clients to App Tier -->
+        <line x1="125" y1="74" x2="125" y2="116" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="370" y1="74" x2="370" y2="116" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="615" y1="74" x2="615" y2="116" stroke="#065F46" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-m)" />
+
+        <!-- Layer 2: Modular Monolith Container -->
+        <rect x="20" y="120" width="465" height="172" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="2" />
+        <text x="34" y="142" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Core Backend: FastAPI Modular Monolith (Docker Container)</text>
+
+        <g class="node-g">
+          <title>Ingestion Module: CSV upload, schema validation, missing-slot imputation, and feeder mapping</title>
+          <rect x="34" y="156" width="136" height="54" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2" />
+          <text x="102" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">1. Ingestion Mod.</text>
+          <text x="102" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">CSV / API Loader</text>
+        </g>
+
+        <g class="node-g">
+          <title>Asset &amp; Risk API Module: Serves ranked DT risk lists, SHAP explanations, and ₹ cost savings</title>
+          <rect x="184" y="156" width="136" height="54" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2" />
+          <text x="252" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">2. Risk Query API</text>
+          <text x="252" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Rankings + SHAP</text>
+        </g>
+
+        <g class="node-g">
+          <title>Dispatch &amp; RBAC Module: Work-order assignment, checklists, SLA alerts, and audit trail</title>
+          <rect x="334" y="156" width="136" height="54" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2" />
+          <text x="402" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">3. Dispatch Mod.</text>
+          <text x="402" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Crews + RBAC</text>
+        </g>
+
+        <g class="node-g">
+          <title>Async ML &amp; NLP Worker (Celery/ARQ): Runs spaCy/IndicBERT work-note parser + LightGBM/Cox survival scoring + SHAP</title>
+          <rect x="34" y="224" width="436" height="54" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4" />
+          <text x="252" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">4. Async AI / ML Engine (Background Worker)</text>
+          <text x="252" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">spaCy + IndicBERT NLP  &middot;  LightGBM + Lifelines Cox  &middot;  SHAP</text>
+        </g>
+
+        <!-- Optional Go IoT Ingest Box -->
+        <g class="node-g">
+          <title>Phase 2 Optional Go Concurrency Gateway: Handles 50k+ concurrent MQTT/HTTP IoT streams via goroutines</title>
+          <rect x="510" y="120" width="210" height="172" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="615" y="154" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#065F46">IoT Ingest Gateway</text>
+          <text x="615" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46">EMQX / Mosquitto</text>
+          <text x="615" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46">+ Go Worker (Phase 2)</text>
+          <text x="615" y="232" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#065F46">High-concurrency stream</text>
+          <text x="615" y="250" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#065F46">batch-writes to TimescaleDB</text>
+        </g>
+
+        <!-- Arrows to Data Tier -->
+        <line x1="160" y1="292" x2="160" y2="342" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="395" y1="292" x2="395" y2="342" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="615" y1="292" x2="615" y2="322" stroke="#065F46" stroke-width="1.5" stroke-dasharray="4 3" />
+        <line x1="615" y1="322" x2="290" y2="322" stroke="#065F46" stroke-width="1.5" stroke-dasharray="4 3" />
+        <line x1="290" y1="322" x2="290" y2="342" stroke="#065F46" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-m)" />
+
+        <!-- Layer 3: Data Tier -->
+        <g class="node-g">
+          <title>Unified PostgreSQL 16 + TimescaleDB (hypertables for loading telemetry) + PostGIS (DT coordinates)</title>
+          <rect x="20" y="346" width="320" height="76" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+          <text x="180" y="372" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#0F172A">PostgreSQL 16 + TimescaleDB</text>
+          <text x="180" y="392" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Relational Assets &middot; Hypertables &middot; PostGIS</text>
+          <text x="180" y="409" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">JSONB NLP Tags &amp; SHAP Risk Logs</text>
+        </g>
+
+        <g class="node-g">
+          <title>Redis 7 / Valkey: Task queue for async ML jobs + sub-millisecond cache for Top-50 DT rankings</title>
+          <rect x="364" y="346" width="175" height="76" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <text x="451" y="374" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Redis 7 / Valkey</text>
+          <text x="451" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Job Queue + Cache</text>
+        </g>
+
+        <g class="node-g">
+          <title>MinIO (S3-compatible) + MLflow: Stores raw uploaded CSVs, trained model weights, and evaluation metrics</title>
+          <rect x="560" y="346" width="160" height="76" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <text x="640" y="374" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MinIO + MLflow</text>
+          <text x="640" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">CSV Lake + Models</text>
+        </g>
+      </svg>
+      <figcaption>Phase 1 deploys cleanly in 4 Docker containers (Frontend, FastAPI + ML Worker, PostgreSQL/TimescaleDB, Redis). The dashed emerald lane shows where a high-concurrency Go MQTT ingestor plugs in during Phase 2 without refactoring the core application.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 4: FREE OPEN-SOURCE AI STACK (GITHUB + HUGGING FACE) -->
+  <section class="sec-s band">
+    <h2>100% free open-source AI/ML stack (GitHub &amp; Hugging Face)</h2>
+    <p class="measure">You do not need OpenAI API keys or expensive cloud GPUs to win PS4. Predictive maintenance on tabular loading + short Indian maintenance notes performs <strong>better</strong> with specialized open-source gradient boosting, survival analysis, and compact Hugging Face encoders running locally on CPU.</p>
+
+    <!-- TABLE 2: FREE AI STACK -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>AI Pipeline Stage</th>
+            <th>Exact Open-Source Model / Library</th>
+            <th>Source (GitHub / Hugging Face)</th>
+            <th>Exact Role in PS4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Work-Note NLP (Fast Rule + NER)</strong></td>
+            <td><strong>spaCy</strong> (<code>en_core_web_sm</code> + custom EntityRuler)</td>
+            <td>GitHub: <code>explosion/spaCy</code></td>
+            <td>Extracts exact Indian utility fault tokens (<code>oil_leak</code>, <code>ht_fuse</code>, <code>bushing_crack</code>, <code>earthing_fail</code>, <code>phase_unbalance</code>) in &lt;2 ms per note.</td>
+          </tr>
+          <tr>
+            <td><strong>Work-Note Semantic Embeddings</strong></td>
+            <td><strong>IndicBERTv2</strong> or <strong>BGE-Small</strong></td>
+            <td>HF: <code>ai4bharat/IndicBERTv2-MLM-only</code> or <code>BAAI/bge-small-en-v1.5</code></td>
+            <td>Handles messy Hinglish/regional spelling variations and converts free-text notes into dense vectors (reduced via PCA to 8 features for the risk model).</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Failure Risk Model</strong></td>
+            <td><strong>LightGBM</strong> + <strong>CatBoost</strong></td>
+            <td>GitHub: <code>microsoft/LightGBM</code> &amp; <code>catboost/catboost</code></td>
+            <td>Predicts 30/60/90-day breakdown probability from rolling load peaks (&gt;85% kVA hours), phase unbalance, age, repair count, and NLP fault flags.</td>
+          </tr>
+          <tr>
+            <td><strong>Survival / Time-to-Failure</strong></td>
+            <td><strong>Lifelines</strong> (Cox PH) / <strong>scikit-survival</strong></td>
+            <td>GitHub: <code>CamDavidsonPilon/lifelines</code></td>
+            <td>Models <em>right-censored</em> DTs (units that have not failed yet) to estimate hazard curves and Remaining Useful Life (RUL) rankings.</td>
+          </tr>
+          <tr>
+            <td><strong>Explainability (XAI)</strong></td>
+            <td><strong>SHAP</strong> (TreeExplainer)</td>
+            <td>GitHub: <code>shap/shap</code></td>
+            <td>Outputs exact per-transformer feature contributions so engineers see <em>why</em> DT #412 is ranked #1 instead of trusting a black-box score.</td>
+          </tr>
+          <tr>
+            <td><strong>Load Anomaly Detection</strong></td>
+            <td><strong>PyOD</strong> (Isolation Forest / ECOD)</td>
+            <td>GitHub: <code>yzhao062/pyod</code></td>
+            <td>Flags sudden abnormal load drops, sustained neutral current spikes, or thermal-to-load decoupling before failure labels exist.</td>
+          </tr>
+          <tr>
+            <td><strong>Plain-English Crew Brief (Optional)</strong></td>
+            <td><strong>Qwen2.5-3B-Instruct</strong> via <strong>Ollama</strong></td>
+            <td>HF: <code>Qwen/Qwen2.5-3B-Instruct</code> &middot; GitHub: <code>ollama/ollama</code></td>
+            <td>Optional local zero-cost LLM that turns SHAP JSON + fault tags into a 3-bullet maintenance checklist in English, Hindi, or Odia.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DATABASE STRATEGY, ERD & SCHEMA -->
+  <section class="sec-s">
+    <h2>Database design: unified PostgreSQL 16 + TimescaleDB schema &amp; ERD</h2>
+    <p class="measure">A Distribution Transformer platform mixes two opposite workloads: strict relational records (substations, DTs, work orders, crews) and append-heavy time-series telemetry (35,040 fifteen-minute loading rows per DT per year). Running <strong>PostgreSQL 16 with the TimescaleDB and PostGIS extensions</strong> gives you native foreign-key joins between relational master tables and time-partitioned hypertables—zero ETL sync bugs.</p>
+
+    <!-- DIAGRAM 2: ERD & DATABASE SCHEMA SVG -->
+    <figure>
+      <div class="fig-title">Six normalized tables and one TimescaleDB hypertable cover asset hierarchy, loading telemetry, NLP notes, risk scores, and crew dispatch</div>
+      <svg class="diag" viewBox="0 0 740 480" role="img" aria-label="Entity Relationship Diagram showing substations_feeders, distribution_transformers, dt_loading_telemetry hypertable, maintenance_logs, risk_predictions, and dispatch_work_orders with primary and foreign keys">
+        <defs>
+          <marker id="fk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+
+        <!-- Entity 1: feeders -->
+        <g class="node-g">
+          <title>11 kV Feeders &amp; Sub-Divisions master table</title>
+          <rect x="16" y="18" width="205" height="122" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <rect x="16" y="18" width="205" height="28" fill="#0F172A" />
+          <text x="26" y="37" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">feeders</text>
+          <text x="26" y="64" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A" font-weight="600">PK feeder_id (UUID)</text>
+          <text x="26" y="83" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   subdivision_code</text>
+          <text x="26" y="102" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   feeder_name (11kV)</text>
+          <text x="26" y="121" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   circle_zone</text>
+        </g>
+
+        <!-- Entity 2: distribution_transformers (Center Hub) -->
+        <g class="node-g">
+          <title>Core asset registry for every Distribution Transformer (11 kV / 415 V)</title>
+          <rect x="262" y="18" width="225" height="178" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+          <rect x="262" y="18" width="225" height="28" fill="#1D4ED8" />
+          <text x="272" y="37" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">distribution_transformers</text>
+          <text x="272" y="64" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A" font-weight="600">PK dt_id (UUID)</text>
+          <text x="272" y="83" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">FK feeder_id</text>
+          <text x="272" y="102" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   rated_kva (INT)</text>
+          <text x="272" y="121" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   install_date (DATE)</text>
+          <text x="272" y="140" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   winding_type (Al/Cu)</text>
+          <text x="272" y="159" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   geo_point (PostGIS)</text>
+          <text x="272" y="178" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   status (ACTIVE/FAILED)</text>
+        </g>
+
+        <!-- Entity 3: dt_loading_telemetry (TimescaleDB Hypertable) -->
+        <g class="node-g">
+          <title>TimescaleDB Hypertable partitioned by ts for 15-min historical CSV and future IoT readings</title>
+          <rect x="524" y="18" width="204" height="178" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+          <rect x="524" y="18" width="204" height="28" fill="#059669" />
+          <text x="534" y="37" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">dt_loading_telemetry *</text>
+          <text x="534" y="64" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">PK ts (TIMESTAMPTZ)</text>
+          <text x="534" y="83" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">FK dt_id (UUID)</text>
+          <text x="534" y="102" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   load_kva / load_pct</text>
+          <text x="534" y="121" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   i_r, i_y, i_b (AMPS)</text>
+          <text x="534" y="140" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   phase_unbalance_pct</text>
+          <text x="534" y="159" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   oil_temp_c (IoT opt.)</text>
+          <text x="534" y="178" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   oil_level_pct (opt.)</text>
+        </g>
+
+        <!-- Entity 4: maintenance_logs -->
+        <g class="node-g">
+          <title>Raw lineman work notes + structured NLP fault tags &amp; repair vendor tracking</title>
+          <rect x="16" y="274" width="215" height="178" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <rect x="16" y="274" width="215" height="28" fill="#0F172A" />
+          <text x="26" y="293" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">maintenance_logs</text>
+          <text x="26" y="320" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A" font-weight="600">PK log_id (UUID)</text>
+          <text x="26" y="339" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">FK dt_id (UUID)</text>
+          <text x="26" y="358" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   logged_at (TIMESTAMPTZ)</text>
+          <text x="26" y="377" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   raw_work_note (TEXT)</text>
+          <text x="26" y="396" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   nlp_fault_tags (JSONB)</text>
+          <text x="26" y="415" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   severity_score (FLOAT)</text>
+          <text x="26" y="434" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   repair_vendor_id</text>
+        </g>
+
+        <!-- Entity 5: risk_predictions -->
+        <g class="node-g">
+          <title>ML output table storing 30/60/90-day breakdown probabilities, rank, and SHAP JSONB drivers</title>
+          <rect x="262" y="274" width="225" height="178" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+          <rect x="262" y="274" width="225" height="28" fill="#1E3A8A" />
+          <text x="272" y="293" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">risk_predictions</text>
+          <text x="272" y="320" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A" font-weight="600">PK prediction_id (UUID)</text>
+          <text x="272" y="339" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">FK dt_id (UUID)</text>
+          <text x="272" y="358" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   scored_at (TIMESTAMPTZ)</text>
+          <text x="272" y="377" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   prob_30d / 60d / 90d</text>
+          <text x="272" y="396" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   risk_band (CRIT/HIGH)</text>
+          <text x="272" y="415" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   shap_drivers (JSONB)</text>
+          <text x="272" y="434" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E293B">   est_avoided_cost_inr</text>
+        </g>
+
+        <!-- Entity 6: dispatch_work_orders -->
+        <g class="node-g">
+          <title>Crew dispatch queue, inspection checklist, and ground-truth feedback loop for model retraining</title>
+          <rect x="524" y="274" width="204" height="178" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          <rect x="524" y="274" width="204" height="28" fill="#0F172A" />
+          <text x="534" y="293" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">dispatch_work_orders</text>
+          <text x="534" y="320" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A" font-weight="600">PK order_id (UUID)</text>
+          <text x="534" y="339" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46" font-weight="600">FK dt_id / prediction_id</text>
+          <text x="534" y="358" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   assigned_crew_id</text>
+          <text x="534" y="377" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   priority_rank (INT)</text>
+          <text x="534" y="396" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   checklist_items (JSONB)</text>
+          <text x="534" y="415" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   field_outcome (ENUM)</text>
+          <text x="534" y="434" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">   closed_at (TIMESTAMPTZ)</text>
+        </g>
+
+        <!-- Relationship Lines with Cardinality -->
+        <!-- feeders 1 -> N distribution_transformers -->
+        <line x1="221" y1="80" x2="258" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#fk-arr)" />
+        <text x="239" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#475569">1:N</text>
+
+        <!-- distribution_transformers 1 -> N dt_loading_telemetry -->
+        <line x1="487" y1="80" x2="520" y2="80" stroke="#065F46" stroke-width="1.5" marker-end="url(#fk-arr)" />
+        <text x="504" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">1:N</text>
+
+        <!-- distribution_transformers 1 -> N maintenance_logs -->
+        <path d="M 320 196 L 320 232 L 124 232 L 124 270" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#fk-arr)" />
+        <text x="150" y="226" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#475569">1:N</text>
+
+        <!-- distribution_transformers 1 -> N risk_predictions -->
+        <line x1="374" y1="196" x2="374" y2="270" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#fk-arr)" />
+        <text x="392" y="240" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">1:N</text>
+
+        <!-- risk_predictions 1 -> 0..1 dispatch_work_orders -->
+        <line x1="487" y1="358" x2="520" y2="358" stroke="#475569" stroke-width="1.5" marker-end="url(#fk-arr)" />
+        <text x="504" y="348" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#475569">1:1</text>
+
+        <!-- Legend note -->
+        <text x="16" y="472" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">* dt_loading_telemetry is converted via SELECT create_hypertable('dt_loading_telemetry', 'ts') with 7-day chunk compression.</text>
+      </svg>
+      <figcaption>Entity-Relationship Diagram (ERD) for GridPulse DT. Using native JSONB columns for <code>nlp_fault_tags</code>, <code>shap_drivers</code>, and <code>checklist_items</code> avoids rigid schema migrations when adding new fault taxonomies during hackathon iterations.</figcaption>
+    </figure>
+
+    <!-- TABLE 3: INDEXING & RETENTION -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Table</th>
+            <th>Storage Engine / Type</th>
+            <th>Critical Indexes</th>
+            <th>Query Pattern Served</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>dt_loading_telemetry</code></td>
+            <td>TimescaleDB Hypertable (7-day chunks, compressed &gt;30d)</td>
+            <td>Composite B-Tree <code>(dt_id, ts DESC)</code></td>
+            <td>Fast 30/90-day rolling overload hours (&gt;85% kVA) &amp; phase-unbalance feature aggregation.</td>
+          </tr>
+          <tr>
+            <td><code>maintenance_logs</code></td>
+            <td>Standard PostgreSQL Table</td>
+            <td>B-Tree <code>(dt_id, logged_at DESC)</code> + GIN on <code>nlp_fault_tags</code></td>
+            <td>Instant lookup of recent unresolved faults (e.g., all DTs with <code>oil_leak</code> in last 60 days).</td>
+          </tr>
+          <tr>
+            <td><code>risk_predictions</code></td>
+            <td>Standard PostgreSQL Table</td>
+            <td>Composite <code>(scored_at DESC, prob_30d DESC)</code></td>
+            <td>Sub-10 ms fetch of "Top-20 Highest Risk DTs" per sub-division for the Dispatch UI.</td>
+          </tr>
+          <tr>
+            <td><code>distribution_transformers</code></td>
+            <td>PostgreSQL + PostGIS</td>
+            <td>GiST spatial index on <code>geo_point</code></td>
+            <td>Sub-division map clustering and shortest-path crew routing between nearby critical DTs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DATA FLOW DIAGRAM (DFD LEVEL 1) -->
+  <section class="sec-s">
+    <h2>Data Flow Diagram (DFD Level 1): end-to-end closed-loop intelligence</h2>
+    <p class="measure">A winning predictive maintenance system is never one-way. Notice how Process <code>5.0 Field Feedback</code> closes the loop: when a lineman inspects a flagged DT and records whether a real fault was found (True Positive vs. False Alarm), that ground truth writes back to <code>D2 Maintenance Logs</code> to continuously sharpen the model.</p>
+
+    <!-- DIAGRAM 3: DFD LEVEL 1 SVG -->
+    <figure>
+      <div class="fig-title">Data flows from raw DISCOM logs through NLP parsing and survival scoring into ranked crew checklists and a retraining feedback loop</div>
+      <svg class="diag" viewBox="0 0 740 430" role="img" aria-label="Level 1 Data Flow Diagram showing External Entities, five numbered processes from ingestion to feedback loop, and three data stores">
+        <defs>
+          <marker id="dfd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A" />
+          </marker>
+          <marker id="dfd-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46" />
+          </marker>
+        </defs>
+
+        <!-- External Entities (Left & Right rectangles) -->
+        <g class="node-g">
+          <title>External Entity: DISCOM Data Admin uploading historical CSVs / ERP exports</title>
+          <rect x="14" y="34" width="136" height="54" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.8" />
+          <text x="82" y="57" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">DISCOM Utility</text>
+          <text x="82" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">CSVs / Notes</text>
+        </g>
+
+        <g class="node-g">
+          <title>External Entity: Phase 2 ESP32 IoT Sensors mounted on DTs</title>
+          <rect x="14" y="138" width="136" height="54" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="82" y="161" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#065F46">IoT DT Sensors</text>
+          <text x="82" y="179" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#065F46">Phase 2 Stream</text>
+        </g>
+
+        <g class="node-g">
+          <title>External Entity: Sub-Division Maintenance Engineer &amp; Field Lineman Crew</title>
+          <rect x="590" y="84" width="136" height="62" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.8" />
+          <text x="658" y="111" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Maintenance</text>
+          <text x="658" y="129" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Engineer &amp; Crew</text>
+        </g>
+
+        <!-- Processes (Rounded rectangles) -->
+        <g class="node-g">
+          <title>Process 1.0: Validate, clean, impute missing 15-min slots, and normalize units</title>
+          <rect x="196" y="34" width="134" height="54" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="263" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">1.0 Ingest &amp;</text>
+          <text x="263" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Clean Telemetry</text>
+        </g>
+
+        <g class="node-g">
+          <title>Process 2.0: Extract structured fault tags &amp; severity from unstructured work notes</title>
+          <rect x="196" y="138" width="134" height="54" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="263" y="161" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">2.0 NLP Fault</text>
+          <text x="263" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Note Parser</text>
+        </g>
+
+        <g class="node-g">
+          <title>Process 3.0: Compute rolling stress features, run LightGBM/Cox Survival &amp; SHAP XAI</title>
+          <rect x="394" y="84" width="144" height="62" rx="10" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.6" />
+          <text x="466" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">3.0 Risk &amp; XAI</text>
+          <text x="466" y="129" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Scoring Engine</text>
+        </g>
+
+        <g class="node-g">
+          <title>Process 4.0: Rank DTs by failure probability x outage impact and generate inspection checklists</title>
+          <rect x="394" y="210" width="144" height="56" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="466" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">4.0 Prioritize &amp;</text>
+          <text x="466" y="252" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Dispatch Crews</text>
+        </g>
+
+        <g class="node-g">
+          <title>Process 5.0: Capture lineman inspection results to retrain models and calibrate thresholds</title>
+          <rect x="590" y="210" width="136" height="56" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+          <text x="658" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">5.0 Feedback</text>
+          <text x="658" y="252" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#065F46">&amp; Retrain Loop</text>
+        </g>
+
+        <!-- Data Stores (Open-ended DFD bars at bottom) -->
+        <g class="node-g">
+          <title>Data Store D1: TimescaleDB Loading Hypertable + Asset Registry</title>
+          <line x1="20" y1="340" x2="215" y2="340" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="20" y1="384" x2="215" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="20" y1="340" x2="20" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <text x="32" y="360" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">D1  TimescaleDB</text>
+          <text x="32" y="376" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">Assets &amp; 15-min Loading</text>
+        </g>
+
+        <g class="node-g">
+          <title>Data Store D2: Structured Maintenance Logs &amp; NLP Fault Tags</title>
+          <line x1="255" y1="340" x2="465" y2="340" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="255" y1="384" x2="465" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="255" y1="340" x2="255" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <text x="267" y="360" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">D2  Maintenance DB</text>
+          <text x="267" y="376" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">Notes, NLP Tags, Outcomes</text>
+        </g>
+
+        <g class="node-g">
+          <title>Data Store D3: Ranked Risk Scores, SHAP Explanations &amp; Work Orders</title>
+          <line x1="505" y1="340" x2="720" y2="340" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="505" y1="384" x2="720" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <line x1="505" y1="340" x2="505" y2="384" stroke="#0F172A" stroke-width="1.8" />
+          <text x="517" y="360" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A8A">D3  Risk &amp; Dispatch DB</text>
+          <text x="517" y="376" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">Probabilities &amp; Work Orders</text>
+        </g>
+
+        <!-- Data Flow Arrows -->
+        <!-- Utility -> 1.0 & 2.0 -->
+        <line x1="150" y1="61" x2="192" y2="61" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#dfd-arr)" />
+        <path d="M 150 76 L 172 76 L 172 152 L 192 152" fill="none" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#dfd-arr)" />
+        <!-- IoT -> 1.0 -->
+        <path d="M 150 165 L 164 165 L 164 70 L 192 70" fill="none" stroke="#065F46" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#dfd-fb)" />
+
+        <!-- 1.0 -> 3.0 -->
+        <path d="M 330 61 L 362 61 L 362 104 L 390 104" fill="none" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#dfd-arr)" />
+        <!-- 2.0 -> 3.0 -->
+        <path d="M 330 165 L 362 165 L 362 126 L 390 126" fill="none" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#dfd-arr)" />
+
+        <!-- 1.0 -> D1 -->
+        <path d="M 218 88 L 218 118 L 176 118 L 176 336" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#dfd-arr)" />
+        <!-- 2.0 -> D2 -->
+        <line x1="278" y1="192" x2="278" y2="336" stroke="#475569" stroke-width="1.2" marker-end="url(#dfd-arr)" />
+
+        <!-- 3.0 -> 4.0 -->
+        <line x1="466" y1="146" x2="466" y2="206" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#dfd-arr)" />
+        <!-- 4.0 -> Engineer & Crew -->
+        <path d="M 538 228 L 564 228 L 564 115 L 586 115" fill="none" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#dfd-arr)" />
+        <!-- 4.0 -> D3 -->
+        <path d="M 466 266 L 466 310 L 560 310 L 560 336" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#dfd-arr)" />
+
+        <!-- Engineer & Crew -> 5.0 Feedback -->
+        <line x1="658" y1="146" x2="658" y2="206" stroke="#065F46" stroke-width="1.5" marker-end="url(#dfd-fb)" />
+        <!-- 5.0 Feedback -> D2 Retrain -->
+        <path d="M 658 266 L 658 412 L 360 412 L 360 388" fill="none" stroke="#065F46" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#dfd-fb)" />
+        <text x="510" y="405" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">Verified Inspection Outcomes &rarr; Model Retraining</text>
+      </svg>
+      <figcaption>Level 1 Data Flow Diagram showing clean separation between ingestion (1.0), NLP text mining (2.0), survival risk scoring (3.0), crew dispatch (4.0), and the ground-truth retraining loop (5.0).</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 7: STEP-BY-STEP EXECUTION PLAN -->
+  <section class="sec-s">
+    <div class="asym-split">
+      <div class="asym-left">
+        <h2>Four-sprint Agile execution roadmap to win the final</h2>
+      </div>
+      <div class="asym-right">
+        <ol class="clean">
+          <li><strong>Sprint 1 (Foundation &amp; Data Pipeline):</strong> Spin up <code>docker-compose.yml</code> with PostgreSQL 16 (TimescaleDB + PostGIS), Redis, and FastAPI. Implement CSV ingestion for asset master, 15-minute loading logs, and work notes; compute rolling 7d/30d/90d overload hours (&gt;85% and &gt;100% rated kVA) and R-Y-B phase unbalance.</li>
+          <li><strong>Sprint 2 (NLP Fault Parser + Survival Risk Engine):</strong> Build the <code>spaCy</code> EntityRuler + <code>IndicBERTv2</code>/<code>bge-small</code> extractor on maintenance notes. Train <code>LightGBM</code> + <code>Lifelines</code> Cox PH ensemble, generate <code>SHAP</code> root-cause drivers, and benchmark <strong>Recall@Top-10%</strong> and <strong>Lift Curve</strong> against a naive age-only baseline.</li>
+          <li><strong>Sprint 3 (Action-First Dispatch SaaS UI):</strong> Build the React/Next.js Sub-Division Console: ranked Top-20 At-Risk DT queue, clickable root-cause drawer with SHAP bars + extracted lineman notes, Leaflet risk map, auto-generated inspection checklist, and avoided ₹ cost calculator.</li>
+          <li><strong>Sprint 4 (Live IoT Demo Hook &amp; Pitch Polish):</strong> Wire the <code>POST /api/v1/iot/telemetry</code> endpoint to your benchtop ESP32 + PZEM-004T + DS18B20 rig so heating the probe or switching on a 200W overload bulb pushes a DT straight to Rank #1 live in front of the judges.</li>
+        </ol>
+        <blockquote class="pull">"Ship the Modular Monolith in Python + TimescaleDB first; let live SHAP explainability and messy work-note parsing win the judges before you ever touch microservices or Rust."</blockquote>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

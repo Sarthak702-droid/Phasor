@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHASOR — UI/UX Research, Audit Report, Feature Spec &amp; User Workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tier 3 Utilitarian · UI/UX Research & Audit Report | Split answer-first hero | 1. UX Audit of Legacy & Hackathon Tools (Heuristic Chart SVG + Audit Table) -> 2. Target User Personas (JE, Lineman, Ops Head) -> 3. Four Core Product USPs -> 4. Complete Feature & Functionality Matrix -> 5. Dual-Role End-to-End User Workflow SVG -> 6. PHASOR Command Console Wireframe Blueprint SVG (Dark Band) -> 7. Screen-by-Screen Interaction & Accessibility Spec | Space Grotesk + Inter + JetBrains Mono | Crisp White (#FFFFFF) + Midnight Slate (#0F172A) + Grid Cobalt (#1D4ED8 / #1E3A8A) + Dark Band (#0B1120) | 3 inline SVGs + 3 open tables */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --dark-band: #0B1120;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 92px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.sec-s {
+  grid-column: 1 / -1;
+  margin-top: 66px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(36px, 4.3vw, 52px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  font-size: 15.5px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: #F1F5F9;
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Hero */
+.hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-left {
+  grid-column: 1 / 9;
+}
+
+.deck {
+  margin-top: 15px;
+  font-size: 17px;
+  line-height: 1.54;
+  color: var(--mute);
+  max-width: 64ch;
+}
+
+.hero-right {
+  grid-column: 9 / 13;
+  border-left: 1px solid var(--hair);
+  padding-left: 22px;
+}
+
+.stat-big {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(44px, 4.8vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.stat-cap {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+/* Open Layout Strips (0 cards) */
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 20px;
+}
+
+.col-co { border-top: 3px solid var(--accent); padding-top: 14px; }
+.col-em { border-top: 3px solid var(--accent-2); padding-top: 14px; }
+.col-sl { border-top: 3px solid var(--ink); padding-top: 14px; }
+
+/* Full-Bleed Dark Band (Max 1) */
+.dark-band {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 54px var(--pad-x);
+  background: var(--dark-band);
+  color: #F8FAFC;
+}
+
+.dark-band h2, .dark-band h3, .dark-band strong { color: #FFFFFF; }
+.dark-band p, .dark-band li { color: #CBD5E1; }
+.dark-band code { background: #1E293B; color: #93C5FD; }
+
+/* Open Tables (Max 3) */
+.table-wrap {
+  margin-top: 20px;
+  overflow: visible;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+thead th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+.hi-co { color: var(--accent-text); font-weight: 700; }
+.hi-em { color: var(--accent-2-text); font-weight: 700; }
+
+/* Figures & SVGs */
+figure {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 72ch;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+  max-width: 82ch;
+}
+
+svg.viz {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pt {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+svg.viz:hover .pt { opacity: 0.72; }
+svg.viz .pt:hover { opacity: 1; }
+
+ul.clean, ol.clean {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+ul.clean li, ol.clean li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+blockquote.pull {
+  margin: 36px 0 0;
+  padding: 16px 0 16px 24px;
+  border-left: 4px solid var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 48ch;
+}
+
+@media screen and (max-width: 900px) {
+  .hero-left, .hero-right { grid-column: 1 / -1; }
+  .hero-right {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 18px;
+    margin-top: 20px;
+  }
+  .three-col, .two-col { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 720px) {
+  .table-wrap { overflow-x: auto; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .three-col, .two-col { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <h1>PHASOR UI/UX Research, Audit Report &amp; Feature Blueprint</h1>
+      <p class="deck">Why existing utility portals and generic AI dashboards fail Indian distribution engineers—and how PHASOR replaces cluttered KPI walls with an action-first, glass-box predictive maintenance workspace designed for 30-second morning triage and sunlit field execution.</p>
+    </div>
+    <div class="hero-right">
+      <div class="stat-big">&lt; 30 sec</div>
+      <div class="stat-cap">Target Time-to-Action for a Sub-Division Engineer to identify the #1 at-risk transformer, verify why it is failing, and dispatch a crew with a checklist.</div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: UX RESEARCH & COMPETITIVE AUDIT -->
+  <section class="sec-s">
+    <h2>UX audit: why current DISCOM tools and hackathon dashboards fail</h2>
+    <p class="measure">Field research into Indian distribution operations reveals a sharp usability gap. Legacy enterprise suites (SAP PM, legacy SCADA, Excel breakdown sheets) bury critical risk signals across 5 disconnected screens, while typical student hackathon dashboards commit the opposite sin—wrapping a black-box risk number in 12 glowing neon KPI cards that give an engineer <strong>zero confidence to dispatch a ₹40,000 maintenance truck</strong>.</p>
+
+    <!-- SVG 1: UX AUDIT BENCHMARK CHART -->
+    <figure>
+      <div class="fig-title">PHASOR closes the four worst usability failures of legacy DISCOM portals and generic AI dashboards</div>
+      <svg class="viz" viewBox="0 0 720 330" role="img" aria-label="Grouped horizontal bar chart auditing Legacy DISCOM Portals, Generic AI Dashboards, and PHASOR across five UX heuristics on a 0 to 10 scale">
+        <!-- Legend -->
+        <rect x="210" y="6" width="12" height="12" fill="#94A3B8" />
+        <text x="228" y="16" font-family="Inter, sans-serif" font-size="12" fill="#475569">Legacy DISCOM Portals</text>
+        <rect x="385" y="6" width="12" height="12" fill="#CBD5E1" />
+        <text x="403" y="16" font-family="Inter, sans-serif" font-size="12" fill="#475569">Generic AI Dashboards</text>
+        <rect x="560" y="6" width="12" height="12" fill="#1D4ED8" />
+        <text x="578" y="16" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">PHASOR Target UX</text>
+
+        <!-- Vertical gridlines (x=210 to 670 => 460px for 0..10 => 46px per point) -->
+        <line x1="210" y1="30" x2="210" y2="292" stroke="#0F172A" stroke-width="1.2" />
+        <line x1="302" y1="30" x2="302" y2="292" stroke="#E2E8F0" stroke-width="1" />
+        <line x1="394" y1="30" x2="394" y2="292" stroke="#E2E8F0" stroke-width="1" />
+        <line x1="486" y1="30" x2="486" y2="292" stroke="#E2E8F0" stroke-width="1" />
+        <line x1="578" y1="30" x2="578" y2="292" stroke="#E2E8F0" stroke-width="1" />
+        <line x1="670" y1="30" x2="670" y2="292" stroke="#E2E8F0" stroke-width="1" />
+
+        <!-- Row 1: Time-to-Action Speed -->
+        <g class="pt">
+          <title>Time-to-Action Speed: Legacy 2.5/10, Generic AI 5.0/10, PHASOR 9.4/10</title>
+          <text x="198" y="60" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Time-to-Action Speed</text>
+          <rect x="210" y="38" width="115" height="10" fill="#94A3B8" />
+          <rect x="210" y="50" width="230" height="10" fill="#CBD5E1" />
+          <rect x="210" y="62" width="432" height="12" fill="#1D4ED8" />
+          <text x="650" y="72" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E3A8A">9.4</text>
+        </g>
+
+        <!-- Row 2: AI Explainability & Trust -->
+        <g class="pt">
+          <title>AI Explainability &amp; Engineer Trust: Legacy 2.0/10, Generic AI 3.5/10, PHASOR 9.6/10</title>
+          <text x="198" y="114" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0F172A">AI Explainability &amp; Trust</text>
+          <rect x="210" y="92" width="92" height="10" fill="#94A3B8" />
+          <rect x="210" y="104" width="161" height="10" fill="#CBD5E1" />
+          <rect x="210" y="116" width="442" height="12" fill="#1D4ED8" />
+          <text x="660" y="126" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E3A8A">9.6</text>
+        </g>
+
+        <!-- Row 3: Signal-to-Noise Clarity -->
+        <g class="pt">
+          <title>Signal-to-Noise Clarity (Low Cognitive Load): Legacy 3.0/10, Generic AI 4.5/10, PHASOR 9.2/10</title>
+          <text x="198" y="168" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Signal-to-Noise Clarity</text>
+          <rect x="210" y="146" width="138" height="10" fill="#94A3B8" />
+          <rect x="210" y="158" width="207" height="10" fill="#CBD5E1" />
+          <rect x="210" y="170" width="423" height="12" fill="#1D4ED8" />
+          <text x="641" y="180" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E3A8A">9.2</text>
+        </g>
+
+        <!-- Row 4: Field Sunlight & Mobile UX -->
+        <g class="pt">
+          <title>Field Sunlight Contrast &amp; Mobile Offline UX: Legacy 1.5/10, Generic AI 3.0/10, PHASOR 9.5/10</title>
+          <text x="198" y="222" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Field Mobile &amp; Contrast</text>
+          <rect x="210" y="200" width="69" height="10" fill="#94A3B8" />
+          <rect x="210" y="212" width="138" height="10" fill="#CBD5E1" />
+          <rect x="210" y="224" width="437" height="12" fill="#1D4ED8" />
+          <text x="655" y="234" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E3A8A">9.5</text>
+        </g>
+
+        <!-- Row 5: Closed-Loop Actionability -->
+        <g class="pt">
+          <title>Closed-Loop Dispatch &amp; Retraining UX: Legacy 3.5/10, Generic AI 2.5/10, PHASOR 9.3/10</title>
+          <text x="198" y="276" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Closed-Loop Actionability</text>
+          <rect x="210" y="254" width="161" height="10" fill="#94A3B8" />
+          <rect x="210" y="266" width="115" height="10" fill="#CBD5E1" />
+          <rect x="210" y="278" width="428" height="12" fill="#1D4ED8" />
+          <text x="646" y="288" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E3A8A">9.3</text>
+        </g>
+
+        <!-- X-axis ticks -->
+        <text x="210" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">0</text>
+        <text x="302" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">2</text>
+        <text x="394" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">4</text>
+        <text x="486" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">6</text>
+        <text x="578" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">8</text>
+        <text x="670" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569">10</text>
+      </svg>
+      <figcaption>Heuristic UX benchmark (0–10 design rubric) comparing typical Indian utility legacy software, standard student AI dashboards, and PHASOR's action-first architecture.</figcaption>
+    </figure>
+
+    <!-- TABLE 1: UX AUDIT FINDINGS -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>UX Failure Found in Audit</th>
+            <th>Observed Problem in Existing Tools</th>
+            <th>PHASOR Architectural Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Passive KPI Card Bloat</strong></td>
+            <td>12+ pie charts and vanity metrics force engineers to hunt for which transformer actually needs a crew today.</td>
+            <td class="hi-co">Open directly into the <strong>Ranked Top-20 Risk Queue</strong>—sorted by Failure Probability &times; Outage Impact.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Black-Box Risk Scores</strong></td>
+            <td>Showing <code>"Risk: 89%"</code> without evidence makes seasoned DISCOM engineers ignore the alert completely.</td>
+            <td class="hi-co">Inline <strong>Glass-Box Drawer</strong> displays top 3 SHAP drivers + exact highlighted lineman work-note snippets.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Desktop-Only Field Disconnect</strong></td>
+            <td>Web dashboards fail on ₹10,000 Android phones in bright afternoon glare with 2G/3G rural dead zones.</td>
+            <td class="hi-co">Dedicated <strong>Offline-First Lineman PWA</strong> with 7:1 AAA contrast, 48px touch targets, and auto-sync checklists.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Dead-End Alerts (No Feedback)</strong></td>
+            <td>Once a crew inspects a DT, the outcome stays in paper registers—so false alarms never get corrected.</td>
+            <td class="hi-co"><strong>1-Tap Outcome Tagging</strong> (<code>Fault Confirmed</code> / <code>False Alarm</code>) feeds directly into model retraining.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TARGET USER PERSONAS & USPs -->
+  <section class="sec-s">
+    <h2>Three core user personas and PHASOR's four unbeatable USPs</h2>
+    <div class="three-col">
+      <div class="col-co">
+        <h3>1. Sub-Division Engineer (JE / AE)</h3>
+        <p><strong>Context:</strong> Manages 150–400 DTs across 11 kV feeders; constantly firefighting summer burnouts.<br><strong>Primary Need:</strong> A 30-second morning priority list with undeniable root-cause proof and 1-click crew dispatch.</p>
+      </div>
+      <div class="col-em">
+        <h3>2. Field Lineman / Repair Crew</h3>
+        <p><strong>Context:</strong> On-site at poles in harsh sunlight on Android phones with patchy signal.<br><strong>Primary Need:</strong> Exact GPS pin, clear 4-step inspection checklist (what spares to carry), and fast Hinglish voice/text closure.</p>
+      </div>
+      <div class="col-sl">
+        <h3>3. Division / DISCOM Ops Head</h3>
+        <p><strong>Context:</strong> Accountable for annual DT failure rate, SAIDI/SAIFI penalties, and RDSS funding.<br><strong>Primary Need:</strong> Sub-division comparison heatmap, avoided replacement spend (₹), and vendor repair-quality audit.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--hair);">
+      <div>
+        <h3>USP 1 &middot; Action-First Dispatch (Not Passive BI)</h3>
+        <p>PHASOR doesn't stop at predicting failure—it automatically translates each DT's fault signature into a <strong>specific field inspection checklist</strong> (e.g., <em>"Test oil dielectric strength, tighten R-phase jumper, rebalance load"</em>) and tracks closure.</p>
+      </div>
+      <div>
+        <h3>USP 2 &middot; Glass-Box Work-Note + SHAP Transparency</h3>
+        <p>Engineers see the exact raw Hinglish lineman notes (highlighted with extracted fault tags) right beside rolling overload hours and SHAP risk bars—turning skeptical utility staff into daily power users.</p>
+      </div>
+      <div>
+        <h3>USP 3 &middot; Zero-CAPEX Day-1 SaaS &rarr; Seamless IoT</h3>
+        <p>The exact same interface scores legacy CSV/MDMS transformers today and live 5-second ESP32 sensor transformers tomorrow—marking live hardware nodes with a clean emerald pulse without splitting the product.</p>
+      </div>
+      <div>
+        <h3>USP 4 &middot; Sunlight-Grade Industrial Ergonomics</h3>
+        <p>Crisp architectural white surfaces, WCAG AAA (7:1) contrast, strict <code>tabular-nums</code> telemetry columns, and damped zero-bounce transitions make PHASOR feel like Siemens/Linear-grade mission-critical software.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPLETE FEATURE & FUNCTIONALITY MATRIX -->
+  <section class="sec-s">
+    <h2>Complete feature architecture and exact functionality</h2>
+    <p class="measure">Every feature below earns its place on screen by removing friction between raw DISCOM data and a prevented transformer burnout.</p>
+
+    <!-- TABLE 2: FEATURES & FUNCTIONALITY -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature Module</th>
+            <th>Exact Functionality &amp; User Controls</th>
+            <th>Primary User</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Sub-Division Risk Command Queue</strong></td>
+            <td>Default home view. Ranks all DTs by <strong>30/60/90-day Failure Probability</strong>, Risk Band pill (<code>CRITICAL</code> / <code>HIGH</code> / <code>WATCH</code> / <code>HEALTHY</code>), Load %, Unbalance %, Last Work-Note Fault Tag, and Est. Avoided Cost (₹). Instant filter by Feeder, kVA rating, or Risk Band.</td>
+            <td>Sub-Division JE / AE</td>
+          </tr>
+          <tr>
+            <td><strong>2. Glass-Box DT Diagnostic Drawer</strong></td>
+            <td>Slides smoothly from the right (zero page reload) when clicking any DT row. Displays: (a) <strong>Top-3 SHAP Risk Drivers</strong> horizontal bars, (b) 30-day load &amp; thermal sparkline, (c) <strong>Highlighted Raw Work-Note Timeline</strong> showing exact extracted Hinglish tags, and (d) Repair-Vendor Repeat Failure badge.</td>
+            <td>Sub-Division JE / AE</td>
+          </tr>
+          <tr>
+            <td><strong>3. One-Click Crew Dispatch &amp; Smart Checklist</strong></td>
+            <td>Auto-generates a fault-tailored 4-step inspection checklist based on the top SHAP/NLP drivers (e.g., oil leak &rarr; bring gasket + 20L dielectric oil). Assigns to a crew with ACID lock (prevents double-dispatch) and fires an instant Telegram/WhatsApp link.</td>
+            <td>JE / AE &rarr; Crew</td>
+          </tr>
+          <tr>
+            <td><strong>4. Geospatial Feeder &amp; DT Risk Map</strong></td>
+            <td>Interactive Leaflet + PostGIS map plotting color-coded DTs along 11 kV feeders. Supports <strong>"Optimize Crew Route"</strong> button that draws the shortest greedy travel path across the top 5 Critical DTs in a sub-division.</td>
+            <td>JE / AE &amp; Crew</td>
+          </tr>
+          <tr>
+            <td><strong>5. Offline-First Field Lineman PWA</strong></td>
+            <td>High-contrast mobile view showing assigned DTs, Google Maps navigation link, large 48px checklist checkboxes, photo upload, Hinglish voice-to-text note box, and <strong>1-Tap Outcome Tag</strong> (<code>Fault Found</code> / <code>Prevented</code> / <code>False Alarm</code>) with automatic offline-to-sync queuing.</td>
+            <td>Field Lineman</td>
+          </tr>
+          <tr>
+            <td><strong>6. Live Phase-2 IoT Telemetry Strip</strong></td>
+            <td>For DTs fitted with the ESP32 MVP kit, streams 5-second live 3-phase R-Y-B Amps, Oil Temp (&deg;C), Oil Level (%), and Vibration RMS over WebSockets—auto-promoting any breaching DT to Rank #1 with a subtle red radar pulse.</td>
+            <td>Control Room &amp; JE</td>
+          </tr>
+          <tr>
+            <td><strong>7. Multi-Source Data Ingestion Studio</strong></td>
+            <td>Drag-and-drop CSV/Excel uploader for asset masters, 15-min loading logs, and work notes with instant schema preview, bad-row quarantine report, and 1-click "Run Batch Risk Scoring" progress bar.</td>
+            <td>DISCOM Data Admin</td>
+          </tr>
+          <tr>
+            <td><strong>8. Executive Reliability &amp; ROI View</strong></td>
+            <td>Division-level summary showing predicted burnouts prevented, total avoided emergency replacement spend (₹ lakhs), Recall@Top-10% model precision curve, and worst-performing repair vendors.</td>
+            <td>Division / Ops Head</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DUAL-ROLE END-TO-END USER WORKFLOW SVG -->
+  <section class="sec-s">
+    <h2>End-to-end user workflow: 30-second triage to closed-loop field verification</h2>
+    <p class="measure">Notice how PHASOR eliminates handoff friction: every step flows cleanly from automated morning ranking to mobile field verification, feeding ground-truth outcomes straight back into the AI model.</p>
+
+    <!-- SVG 2: DUAL-ROLE WORKFLOW -->
+    <figure>
+      <div class="fig-title">Two tightly coupled swimlanes connect the Sub-Division Engineer's morning triage directly to the Lineman's field checklist</div>
+      <svg class="viz" viewBox="0 0 740 320" role="img" aria-label="Dual-role User Workflow Diagram showing Sub-Division Engineer web console steps on top and Field Lineman mobile PWA steps on bottom with closed-loop ML feedback">
+        <defs>
+          <marker id="wf-co" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A" />
+          </marker>
+          <marker id="wf-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46" />
+          </marker>
+        </defs>
+
+        <!-- Swimlane 1 Label: Sub-Division Engineer -->
+        <text x="14" y="22" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">SWIMLANE A &middot; SUB-DIVISION ENGINEER (WEB CONSOLE)</text>
+        <line x1="14" y1="30" x2="726" y2="30" stroke="#CBD5E1" stroke-width="1" />
+
+        <g class="pt">
+          <title>Step 1: Open PHASOR morning queue already sorted by 30-day risk and ₹ impact</title>
+          <rect x="14" y="44" width="150" height="72" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="89" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">1. Scan Risk Queue</text>
+          <text x="89" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#334155">Top-20 DTs ranked</text>
+        </g>
+
+        <g class="pt">
+          <title>Step 2: Click Rank #1 DT to inspect SHAP drivers + highlighted Hinglish lineman notes</title>
+          <rect x="200" y="44" width="154" height="72" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="277" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. Verify Root Cause</text>
+          <text x="277" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#334155">SHAP + Work Notes</text>
+        </g>
+
+        <g class="pt">
+          <title>Step 3: Review auto-generated 4-step inspection checklist and spare parts needed</title>
+          <rect x="390" y="44" width="154" height="72" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="467" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. Dispatch Crew</text>
+          <text x="467" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#334155">1-Click Checklist + Lock</text>
+        </g>
+
+        <g class="pt">
+          <title>Step 4: Track live work-order completion and avoided ₹ replacement cost</title>
+          <rect x="580" y="44" width="146" height="72" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="653" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">4. Audit &amp; ROI</text>
+          <text x="653" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#334155">Burnout Prevented</text>
+        </g>
+
+        <!-- Swimlane 2 Label: Field Lineman -->
+        <text x="14" y="166" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#065F46">SWIMLANE B &middot; FIELD LINEMAN CREW (OFFLINE-FIRST MOBILE PWA)</text>
+        <line x1="14" y1="174" x2="726" y2="174" stroke="#CBD5E1" stroke-width="1" />
+
+        <g class="pt">
+          <title>Lineman receives Telegram/WhatsApp alert with GPS pin and required spares</title>
+          <rect x="200" y="190" width="154" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+          <text x="277" y="216" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#065F46">A. Receive Alert</text>
+          <text x="277" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#065F46">GPS Pin + Spares List</text>
+        </g>
+
+        <g class="pt">
+          <title>On-site inspection using 48px high-contrast offline checklist and photo capture</title>
+          <rect x="390" y="190" width="154" height="72" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+          <text x="467" y="216" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#0F172A">B. Inspect &amp; Fix</text>
+          <text x="467" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#334155">Offline Checklist</text>
+        </g>
+
+        <g class="pt">
+          <title>1-Tap Outcome tag + Hinglish voice/text note auto-syncs to retrain ML model</title>
+          <rect x="580" y="190" width="146" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+          <text x="653" y="216" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#065F46">C. Close &amp; Sync</text>
+          <text x="653" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#065F46">Retrains ML Model</text>
+        </g>
+
+        <!-- Connectors -->
+        <line x1="164" y1="80" x2="196" y2="80" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wf-co)" />
+        <line x1="354" y1="80" x2="386" y2="80" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wf-co)" />
+        <!-- Dispatch down to Lineman A -->
+        <path d="M 467 116 L 467 146 L 277 146 L 277 186" fill="none" stroke="#065F46" stroke-width="1.6" marker-end="url(#wf-em)" />
+        <line x1="354" y1="226" x2="386" y2="226" stroke="#065F46" stroke-width="1.6" marker-end="url(#wf-em)" />
+        <line x1="544" y1="226" x2="576" y2="226" stroke="#065F46" stroke-width="1.6" marker-end="url(#wf-em)" />
+        <!-- Close & Sync back up to Audit & ROI -->
+        <line x1="653" y1="190" x2="653" y2="120" stroke="#1E3A8A" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#wf-co)" />
+        <!-- Feedback loop back to Step 1 -->
+        <path d="M 653 262 L 653 298 L 89 298 L 89 120" fill="none" stroke="#065F46" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#wf-em)" />
+        <text x="370" y="292" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#065F46">Verified Field Ground Truth &rarr; Continuous Risk Model Calibration</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- SECTION 5: COMMAND CONSOLE WIREFRAME BLUEPRINT (DARK CONTROL-ROOM BAND) -->
+  <section class="sec-s dark-band">
+    <h2>PHASOR Command Console wireframe: three-zone precision layout</h2>
+    <p class="measure">Keep the primary web workspace strictly to <strong>three clean structural zones</strong>—no sidebar bloat, no nested sub-tabs, and zero decorative charts. Every pixel earns its space by answering: <em>Which DT is failing, why, and who is fixing it?</em></p>
+
+    <!-- SVG 3: UI WIREFRAME BLUEPRINT -->
+    <figure>
+      <div class="fig-title" style="color: #FFFFFF;">A three-zone split keeps the ranked DT queue permanently visible while inspecting SHAP evidence and dispatching crews</div>
+      <svg class="viz" viewBox="0 0 740 380" role="img" aria-label="PHASOR Command Console UI Wireframe showing Top Navigation Bar, Left Feeder Filter Rail, Center Ranked DT Risk Table, and Right Slide-Over SHAP and Dispatch Drawer">
+        <!-- App Frame -->
+        <rect x="8" y="8" width="724" height="364" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+
+        <!-- Top Navbar -->
+        <rect x="8" y="8" width="724" height="44" fill="#1E293B" />
+        <text x="26" y="35" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PHASOR</text>
+        <text x="116" y="35" font-family="JetBrains Mono, monospace" font-size="12" fill="#93C5FD">Queue</text>
+        <text x="180" y="35" font-family="JetBrains Mono, monospace" font-size="12" fill="#94A3B8">Feeder Map</text>
+        <text x="280" y="35" font-family="JetBrains Mono, monospace" font-size="12" fill="#94A3B8">Data Upload</text>
+        <rect x="572" y="18" width="144" height="24" rx="4" fill="#1D4ED8" />
+        <text x="644" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Sub-Div: BBSR-East</text>
+
+        <!-- Zone 1: Left Filter Rail -->
+        <rect x="8" y="52" width="136" height="320" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+        <text x="22" y="78" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#94A3B8">FILTERS</text>
+        <rect x="20" y="92" width="112" height="26" rx="4" fill="#1E293B" />
+        <text x="30" y="109" font-family="Inter, sans-serif" font-size="12" fill="#F8FAFC">Critical (14)</text>
+        <rect x="20" y="126" width="112" height="26" rx="4" fill="#0F172A" stroke="#1E293B" />
+        <text x="30" y="143" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">High Risk (29)</text>
+        <rect x="20" y="160" width="112" height="26" rx="4" fill="#0F172A" stroke="#1E293B" />
+        <text x="30" y="177" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">IoT Live (8)</text>
+        <text x="22" y="220" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#94A3B8">11 KV FEEDERS</text>
+        <text x="22" y="244" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">&bull; Patia-F04</text>
+        <text x="22" y="266" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">&bull; Rasulgarh-F02</text>
+        <text x="22" y="288" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">&bull; Khandagiri-F11</text>
+
+        <!-- Zone 2: Center Ranked DT Queue -->
+        <text x="162" y="78" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Ranked 30-Day Breakdown Queue</text>
+        <line x1="162" y1="90" x2="458" y2="90" stroke="#334155" stroke-width="1" />
+        <text x="162" y="108" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">RANK  DT ID         RISK   LOAD   FAULT TAG</text>
+
+        <!-- Selected Row #1 -->
+        <rect x="156" y="118" width="308" height="44" fill="#1E293B" stroke="#3B82F6" stroke-width="1.4" />
+        <text x="166" y="144" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#01   DT-042</text>
+        <rect x="268" y="128" width="46" height="22" rx="3" fill="#DC2626" />
+        <text x="291" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">94%</text>
+        <text x="326" y="144" font-family="JetBrains Mono, monospace" font-size="12" fill="#F8FAFC">96%  oil_leak</text>
+
+        <!-- Row #2 -->
+        <rect x="156" y="170" width="308" height="40" fill="#0F172A" stroke="#1E293B" />
+        <text x="166" y="194" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">#02   DT-118</text>
+        <rect x="268" y="179" width="46" height="22" rx="3" fill="#EA580C" />
+        <text x="291" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">87%</text>
+        <text x="326" y="194" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">91%  ht_fuse</text>
+
+        <!-- Row #3 -->
+        <rect x="156" y="218" width="308" height="40" fill="#0F172A" stroke="#1E293B" />
+        <text x="166" y="242" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">#03   DT-205</text>
+        <rect x="268" y="227" width="46" height="22" rx="3" fill="#D97706" />
+        <text x="291" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">74%</text>
+        <text x="326" y="242" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">84%  unbal_22%</text>
+
+        <!-- Row #4 -->
+        <rect x="156" y="266" width="308" height="40" fill="#0F172A" stroke="#1E293B" />
+        <text x="166" y="290" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">#04   DT-089</text>
+        <rect x="268" y="275" width="46" height="22" rx="3" fill="#059669" />
+        <text x="291" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">22%</text>
+        <text x="326" y="290" font-family="JetBrains Mono, monospace" font-size="12" fill="#CBD5E1">61%  normal</text>
+
+        <!-- Zone 3: Right Glass-Box Diagnostic & Dispatch Drawer -->
+        <rect x="478" y="52" width="254" height="320" fill="#1E293B" stroke="#334155" stroke-width="1" />
+        <text x="494" y="78" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">DT-042 &middot; 100 kVA (Al)</text>
+        <text x="494" y="96" font-family="JetBrains Mono, monospace" font-size="12" fill="#FCA5A5">CRITICAL &middot; Est. Loss: ₹2.8L</text>
+
+        <text x="494" y="126" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#93C5FD">TOP SHAP RISK DRIVERS</text>
+        <rect x="494" y="136" width="180" height="10" fill="#DC2626" />
+        <text x="494" y="160" font-family="Inter, sans-serif" font-size="12" fill="#E2E8F0">+31% 19 days &gt;92% load</text>
+        <rect x="494" y="170" width="132" height="10" fill="#EA580C" />
+        <text x="494" y="194" font-family="Inter, sans-serif" font-size="12" fill="#E2E8F0">+22% Oil seepage note (2x)</text>
+
+        <text x="494" y="224" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#93C5FD">AUTO CHECKLIST</text>
+        <text x="494" y="244" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">[ ] Test oil dielectric + top-up</text>
+        <text x="494" y="264" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">[ ] Rebalance R-phase load</text>
+        <text x="494" y="284" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">[ ] Check HT fuse &amp; earthing</text>
+
+        <rect x="494" y="314" width="222" height="38" rx="6" fill="#1D4ED8" />
+        <text x="605" y="338" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Dispatch Crew Now &rarr;</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- SECTION 6: INTERACTION, PERFORMANCE & ACCESSIBILITY RULES -->
+  <section class="sec-s">
+    <h2>Interaction standards, edge states, and accessibility floor</h2>
+    <p class="measure">What separates a polished enterprise SaaS from a fragile prototype is how it handles slow networks, empty states, and dense field data.</p>
+
+    <!-- TABLE 3: INTERACTION & EDGE-STATE RULES -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>UX Dimension</th>
+            <th>Exact PHASOR Standard</th>
+            <th>Why It Matters for Judges &amp; Utilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Response Latency</strong></td>
+            <td>Queue load <code>&lt;200 ms</code> (Redis cache); Drawer open <code>180 ms</code> damped slide; optimistic UI on checklist ticks.</td>
+            <td>Feels instantaneous like Linear; zero frozen spinners during live hackathon demos.</td>
+          </tr>
+          <tr>
+            <td><strong>Data Density &amp; Scanability</strong></td>
+            <td>Mandatory <code>font-variant-numeric: tabular-nums</code> on all numbers; max 6 columns in the primary queue.</td>
+            <td>Engineers scan 20 transformer rows in 3 seconds without horizontal eye fatigue.</td>
+          </tr>
+          <tr>
+            <td><strong>Offline &amp; Degraded States</strong></td>
+            <td>Lineman PWA queues inspections in <code>IndexedDB</code>; if an ESP32 node goes silent, show <em>"Last seen 14m ago &middot; Using CSV baseline"</em>.</td>
+            <td>Proves genuine empathy for rural Indian 4G dead zones and real hardware reliability.</td>
+          </tr>
+          <tr>
+            <td><strong>Accessibility &amp; Language</strong></td>
+            <td>WCAG AAA <code>7:1</code> contrast; never rely on color alone (always pair Red/Amber with explicit text pills); Hinglish/Hindi toggle on Lineman PWA.</td>
+            <td>Readable in bright afternoon sun and immediately usable by non-English field crews.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="pull">"Great industrial UX doesn't try to look futuristic—it makes a stressed sub-division engineer trust a life-saving decision in under thirty seconds."</blockquote>
+  </section>
+
+</main>
+</body>
+</html>

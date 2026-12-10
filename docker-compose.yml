@@ -1,0 +1,81 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb-ha:pg16
+    container_name: phasor_timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-phasor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-phasor_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-phasor_db}
+    ports:
+      - "${PG_HOST_PORT:-5444}:5432"
+    volumes:
+      - phasor_pgdata:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-phasor} -d ${POSTGRES_DB:-phasor_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: phasor_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "${REDIS_HOST_PORT:-6389}:6379"
+    volumes:
+      - phasor_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phasor_api
+    restart: unless-stopped
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-phasor}:${POSTGRES_PASSWORD:-phasor_secret}@timescaledb:5432/${POSTGRES_DB:-phasor_db}
+      DATABASE_SYNC_URL: postgresql+psycopg://${POSTGRES_USER:-phasor}:${POSTGRES_PASSWORD:-phasor_secret}@timescaledb:5432/${POSTGRES_DB:-phasor_db}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "${API_HOST_PORT:-8088}:8000"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - phasor_models:/app/artifacts
+
+  ml-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phasor_ml_worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.workers.ml_worker"]
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-phasor}:${POSTGRES_PASSWORD:-phasor_secret}@timescaledb:5432/${POSTGRES_DB:-phasor_db}
+      DATABASE_SYNC_URL: postgresql+psycopg://${POSTGRES_USER:-phasor}:${POSTGRES_PASSWORD:-phasor_secret}@timescaledb:5432/${POSTGRES_DB:-phasor_db}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - phasor_models:/app/artifacts
+
+volumes:
+  phasor_pgdata:
+  phasor_redisdata:
+  phasor_models:

@@ -1,0 +1,29 @@
+# Python / Virtualenv / Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+*.local.env
+
+# Runtime-generated ML artifacts & test uploads
+backend/artifacts/photos/
+backend/artifacts/models/*.joblib
+backend/artifacts/models/*.pkl
+
+# OS / Editor / Logs
+.DS_Store
+*.log
+*.swp
+*.swo
+.vscode/
+.idea/
