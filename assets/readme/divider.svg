@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 36" width="1280" height="36" role="img" aria-label="Three-phase divider">
+  <defs>
+    <linearGradient id="f" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="1280" height="36" fill="url(#f)"/></mask>
+    <path id="w" d="M-160 18 C-133.3 6 -106.7 6 -80 18 S-26.7 30 0 18 S53.3 6 80 18 S133.3 30 160 18 S213.3 6 240 18 S293.3 30 320 18 S373.3 6 400 18 S453.3 30 480 18 S533.3 6 560 18 S613.3 30 640 18 S693.3 6 720 18 S773.3 30 800 18 S853.3 6 880 18 S933.3 30 960 18 S1013.3 6 1040 18 S1093.3 30 1120 18 S1173.3 6 1200 18 S1253.3 30 1280 18 S1333.3 6 1360 18 S1413.3 30 1440 18"/>
+  </defs>
+  <style>
+    .a { animation: flow 3s linear infinite; }
+    .b { animation: flow 3s linear infinite; animation-delay: -1s; }
+    .c { animation: flow 3s linear infinite; animation-delay: -2s; }
+    @keyframes flow { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+    @media (prefers-reduced-motion: reduce) { .a, .b, .c { animation: none; } }
+  </style>
+  <g mask="url(#m)" fill="none" stroke-width="2" stroke-linecap="round">
+    <use href="#w" class="a" stroke="#1D4ED8"/>
+    <use href="#w" class="b" stroke="#3B82F6" opacity=".6"/>
+    <use href="#w" class="c" stroke="#059669" opacity=".7"/>
+  </g>
+</svg>

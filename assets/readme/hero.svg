@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">PHASOR — Predict the fault before the blackout</title>
+  <desc id="d">Animated PHASOR banner: the three-blade phasor mark rotates while three-phase waveforms flow across a dark control-room grid.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.2" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1D4ED8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#0B1120" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="#0B1120" stop-opacity="0"/>
+      <stop offset="0.88" stop-color="#0B1120" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0B1120" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1280" height="440" rx="18"/></clipPath>
+    <clipPath id="typeClip"><rect class="typer" x="330" y="236" width="600" height="48"/></clipPath>
+    <!-- one sine period = 320px, drawn over 1600px so a 320px shift loops seamlessly -->
+    <path id="wave" d="M-320 0 C-266.7 -40 -213.3 -40 -160 0 S-53.3 40 0 0 S106.7 -40 160 0 S266.7 40 320 0 S426.7 -40 480 0 S586.7 40 640 0 S746.7 -40 800 0 S906.7 40 960 0 S1066.7 -40 1120 0 S1226.7 40 1280 0 S1386.7 -40 1440 0 S1546.7 40 1600 0"/>
+  </defs>
+
+  <style>
+    .rotor   { transform-origin: 100px 100px; animation: spin 14s linear infinite; }
+    .waveA   { animation: flow 4s linear infinite; }
+    .waveB   { animation: flow 4s linear infinite; animation-delay: -1.333s; }
+    .waveC   { animation: flow 4s linear infinite; animation-delay: -2.666s; }
+    .typer   { animation: type 2.6s steps(38, end) 0.6s both; }
+    .caret   { animation: blink 1s step-end infinite, caretMove 2.6s steps(38, end) 0.6s both; }
+    .live    { animation: pulse 1.6s ease-in-out infinite; transform-origin: 1003px 92px; }
+    .stat    { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+    .s1 { animation-delay: 1.2s; } .s2 { animation-delay: 1.45s; } .s3 { animation-delay: 1.7s; }
+    .word    { animation: rise .8s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .ring    { animation: ring 3s ease-out infinite; transform-origin: 100px 100px; }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes flow  { from { transform: translateX(0); } to { transform: translateX(-320px); } }
+    @keyframes type  { from { width: 0; } to { width: 600px; } }
+    @keyframes caretMove { from { transform: translateX(-593px); } to { transform: translateX(0); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(1.6); } }
+    @keyframes rise  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ring  { 0% { opacity: .55; transform: scale(.82); } 100% { opacity: 0; transform: scale(1.35); } }
+    @media (prefers-reduced-motion: reduce) {
+      .rotor, .waveA, .waveB, .waveC, .caret, .live, .ring { animation: none; }
+      .typer { animation: none; }
+      .caret { display: none; }
+      .stat, .word { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="#0B1120"/>
+    <rect width="1280" height="440" fill="url(#grid)"/>
+    <rect width="1280" height="440" fill="url(#glow)"/>
+
+    <!-- three-phase waveforms (A / B / C, 120° apart) -->
+    <g transform="translate(0 372)" fill="none" stroke-width="2.5" stroke-linecap="round">
+      <use href="#wave" class="waveA" stroke="#1D4ED8" opacity=".9"/>
+      <use href="#wave" class="waveB" stroke="#3B82F6" opacity=".55"/>
+      <use href="#wave" class="waveC" stroke="#059669" opacity=".6"/>
+    </g>
+    <rect width="1280" height="440" fill="url(#fade)"/>
+
+    <!-- logo mark -->
+    <g transform="translate(70 70) scale(1.25)">
+      <circle class="ring" cx="100" cy="100" r="76" fill="none" stroke="#3B82F6" stroke-width="2"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="#F8FAFC" stroke-width="9"/>
+      <g class="rotor" stroke="#0B1120" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+        <path d="M100 4 L108 80 L100 94 L92 80 Z" fill="#F8FAFC"/>
+        <path d="M100 4 L108 80 L100 94 L92 80 Z" fill="#3B82F6" transform="rotate(120 100 100)"/>
+        <path d="M100 4 L108 80 L100 94 L92 80 Z" fill="#F8FAFC" transform="rotate(240 100 100)"/>
+        <circle cx="100" cy="100" r="11" fill="#0B1120" stroke="#F8FAFC" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- wordmark -->
+    <g class="word">
+      <text x="326" y="208" fill="#F8FAFC" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="6">PHASOR</text>
+    </g>
+
+    <!-- typed tagline -->
+    <g clip-path="url(#typeClip)">
+      <text x="330" y="272" fill="#93C5FD" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="26">Predict the fault before the blackout.</text>
+    </g>
+    <rect class="caret" x="923" y="248" width="3" height="30" fill="#93C5FD"/>
+
+    <text x="330" y="318" fill="#94A3B8" font-family="Inter,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" letter-spacing=".5">GridPulse DT · Predictive maintenance for distribution transformers</text>
+
+    <!-- live badge -->
+    <g font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="600">
+      <rect x="988" y="78" width="122" height="28" rx="14" fill="#052E2B" stroke="#059669"/>
+      <circle class="live" cx="1003" cy="92" r="5" fill="#10B981"/>
+      <text x="1016" y="97" fill="#6EE7B7" letter-spacing="1.5">LIVE · v1</text>
+    </g>
+
+    <!-- stat column -->
+    <g font-family="Inter,'Segoe UI','Helvetica Neue',Arial,sans-serif">
+      <g class="stat s1">
+        <rect x="988" y="132" width="3" height="44" fill="#3B82F6"/>
+        <text x="1004" y="150" fill="#F8FAFC" font-size="22" font-weight="700">&lt; 10 ms</text>
+        <text x="1004" y="171" fill="#94A3B8" font-size="13">Top-K risk queue (Redis ZSET)</text>
+      </g>
+      <g class="stat s2">
+        <rect x="988" y="196" width="3" height="44" fill="#059669"/>
+        <text x="1004" y="214" fill="#F8FAFC" font-size="22" font-weight="700">O(L + Z)</text>
+        <text x="1004" y="235" fill="#94A3B8" font-size="13">Hinglish fault NLP (Aho-Corasick)</text>
+      </g>
+      <g class="stat s3">
+        <rect x="988" y="260" width="3" height="44" fill="#F8FAFC"/>
+        <text x="1004" y="278" fill="#F8FAFC" font-size="22" font-weight="700">0 double-dispatch</text>
+        <text x="1004" y="299" fill="#94A3B8" font-size="13">Row lock + partial unique index</text>
+      </g>
+    </g>
+  </g>
+</svg>

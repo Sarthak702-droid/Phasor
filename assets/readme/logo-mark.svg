@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="96" height="96" role="img" aria-label="PHASOR mark">
+  <style>
+    .rotor { transform-origin: 100px 100px; animation: spin 10s linear infinite; }
+    .ink { fill: #0F172A; } .ring { stroke: #0F172A; } .knock { stroke: #FFFFFF; } .hub { fill: #FFFFFF; stroke: #0F172A; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #F8FAFC; } .ring { stroke: #F8FAFC; } .knock { stroke: #0D1117; } .hub { fill: #0D1117; stroke: #F8FAFC; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rotor { animation: none; } }
+  </style>
+  <circle class="ring" cx="100" cy="100" r="72" fill="none" stroke-width="9"/>
+  <g class="rotor knock" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+    <path class="ink" d="M100 4 L108 80 L100 94 L92 80 Z"/>
+    <path d="M100 4 L108 80 L100 94 L92 80 Z" fill="#1D4ED8" transform="rotate(120 100 100)"/>
+    <path class="ink" d="M100 4 L108 80 L100 94 L92 80 Z" transform="rotate(240 100 100)"/>
+    <circle class="hub" cx="100" cy="100" r="11" stroke-width="6"/>
+  </g>
+</svg>

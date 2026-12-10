@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 470" width="1400" height="470" role="img" aria-labelledby="t d">
+  <title id="t">PHASOR data flow</title>
+  <desc id="d">Animated data flow: CSV and ESP32 IoT telemetry enter the FastAPI gateway, land in PostgreSQL/TimescaleDB and a Redis Stream, the ML worker scores risk and refreshes the Redis ZSET that serves the dispatch queue, while IoT breaches fan out over Redis Pub/Sub to WebSockets.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#10B981"/>
+    </marker>
+    <path id="p1" d="M250 130 H316"/>
+    <path id="p2" d="M250 290 H316"/>
+    <path id="p3" d="M550 115 H616"/>
+    <path id="p4" d="M550 305 H616"/>
+    <path id="p5" d="M850 305 H916"/>
+    <path id="p6" d="M1020 250 V174"/>
+    <path id="p7" d="M1120 115 H1176"/>
+    <path id="p8" d="M850 140 C 885 140 885 280 916 280"/>
+    <path id="p9" d="M435 330 V420 H1275 V364"/>
+  </defs>
+
+  <style>
+    .flow  { fill: none; stroke: #3B82F6; stroke-width: 2; stroke-dasharray: 6 8; animation: dash .9s linear infinite; }
+    .live  { stroke: #10B981; animation-duration: .6s; }
+    .node  { fill: #0F172A; stroke: #334155; stroke-width: 1.5; }
+    .hot   { stroke: #1D4ED8; stroke-width: 2; }
+    .h     { font: 700 18px 'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif; fill: #F8FAFC; }
+    .s     { font: 13px 'JetBrains Mono','SFMono-Regular',Consolas,monospace; fill: #94A3B8; }
+    .k     { font: 600 11px 'JetBrains Mono','SFMono-Regular',Consolas,monospace; letter-spacing: 1.5px; fill: #60A5FA; }
+    .lbl   { font: 12px 'JetBrains Mono','SFMono-Regular',Consolas,monospace; fill: #6EE7B7; }
+    .glow  { animation: glow 2.4s ease-in-out infinite; }
+    .in    { animation: in .6s ease-out both; }
+    @keyframes dash { to { stroke-dashoffset: -14; } }
+    @keyframes glow { 0%,100% { stroke-opacity: .35; } 50% { stroke-opacity: 1; } }
+    @keyframes in   { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .glow { animation: none; }
+      .in { animation: none; }
+      .dot { display: none; }
+    }
+  </style>
+
+  <rect width="1400" height="470" rx="18" fill="#0B1120"/>
+  <rect width="1400" height="470" rx="18" fill="url(#grid)"/>
+
+  <!-- edges -->
+  <use href="#p1" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p2" class="flow live" marker-end="url(#arrowG)"/>
+  <use href="#p3" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p4" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p5" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p6" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p7" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p8" class="flow" marker-end="url(#arrow)"/>
+  <use href="#p9" class="flow live" marker-end="url(#arrowG)"/>
+  <text x="560" y="446" class="lbl">IoT breach → Redis Pub/Sub → live fan-out · auto-promote to Rank #1</text>
+
+  <!-- travelling packets -->
+  <g class="dot" fill="#93C5FD">
+    <circle r="4"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="4" fill="#6EE7B7"><animateMotion dur=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin=".5s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin=".8s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="1s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="1.2s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.6s" begin=".6s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle>
+    <circle r="5" fill="#6EE7B7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p9"/></animateMotion></circle>
+  </g>
+
+  <!-- column 1: sources -->
+  <g class="in" style="animation-delay:.05s">
+    <rect x="40" y="90" width="210" height="80" rx="10" class="node"/>
+    <text x="58" y="114" class="k">BATCH · 15 MIN</text>
+    <text x="58" y="138" class="h">CSV / MDMS</text>
+    <text x="58" y="158" class="s">POST /ingestion/upload</text>
+  </g>
+  <g class="in" style="animation-delay:.15s">
+    <rect x="40" y="250" width="210" height="80" rx="10" class="node"/>
+    <text x="58" y="274" class="k" fill="#6EE7B7" style="fill:#6EE7B7">STREAM · 5 SEC</text>
+    <text x="58" y="298" class="h">ESP32 IoT</text>
+    <text x="58" y="318" class="s">POST /iot/telemetry</text>
+  </g>
+
+  <!-- column 2: gateway -->
+  <g class="in" style="animation-delay:.3s">
+    <rect x="320" y="70" width="230" height="260" rx="12" class="node hot"/>
+    <text x="340" y="96" class="k">API GATEWAY</text>
+    <text x="340" y="124" class="h">FastAPI · /api/v1</text>
+    <g class="s">
+      <text x="340" y="160">› streaming validation</text>
+      <text x="340" y="186">› quarantine bad rows</text>
+      <text x="340" y="212">› sliding-window limiter</text>
+      <text x="340" y="238">› idempotency keys</text>
+      <text x="340" y="264">› work-order FSM</text>
+      <text x="340" y="290">› SELECT … FOR UPDATE</text>
+      <text x="340" y="316">› 202 Accepted + job id</text>
+    </g>
+  </g>
+
+  <!-- column 3: storage -->
+  <g class="in" style="animation-delay:.45s">
+    <rect x="620" y="60" width="230" height="110" rx="10" class="node"/>
+    <text x="638" y="86" class="k">SYSTEM OF RECORD</text>
+    <text x="638" y="112" class="h">PostgreSQL 16</text>
+    <text x="638" y="134" class="s">TimescaleDB hypertables</text>
+    <text x="638" y="154" class="s">PostGIS · GiST indexes</text>
+  </g>
+  <g class="in" style="animation-delay:.55s">
+    <rect x="620" y="250" width="230" height="110" rx="10" class="node"/>
+    <text x="638" y="276" class="k">ASYNC QUEUE</text>
+    <text x="638" y="302" class="h">Redis Stream</text>
+    <text x="638" y="324" class="s">phasor:ml:jobs</text>
+    <text x="638" y="344" class="s">consumer groups</text>
+  </g>
+
+  <!-- column 4: ml + rank -->
+  <g class="in" style="animation-delay:.7s">
+    <rect x="920" y="60" width="200" height="110" rx="10" class="node"/>
+    <text x="938" y="86" class="k">RANK CACHE</text>
+    <text x="938" y="112" class="h">Redis ZSET</text>
+    <text x="938" y="134" class="s">Top-K · O(log N)</text>
+    <text x="938" y="154" class="s">write-through</text>
+  </g>
+  <g class="in" style="animation-delay:.8s">
+    <rect x="920" y="250" width="200" height="110" rx="10" class="node"/>
+    <text x="938" y="276" class="k">ML WORKER</text>
+    <text x="938" y="302" class="h">Risk Engine</text>
+    <text x="938" y="324" class="s">LightGBM · Cox</text>
+    <text x="938" y="344" class="s">SHAP · IsoForest</text>
+  </g>
+
+  <!-- column 5: consumers -->
+  <g class="in" style="animation-delay:.95s">
+    <rect x="1180" y="60" width="190" height="110" rx="10" class="node hot glow"/>
+    <text x="1198" y="86" class="k">HOT READ</text>
+    <text x="1198" y="112" class="h">Dispatch Queue</text>
+    <text x="1198" y="134" class="s">GET /dispatch/queue</text>
+    <text x="1198" y="154" class="s" style="fill:#6EE7B7">&lt; 10 ms</text>
+  </g>
+  <g class="in" style="animation-delay:1.05s">
+    <rect x="1180" y="250" width="190" height="110" rx="10" class="node"/>
+    <text x="1198" y="276" class="k" style="fill:#6EE7B7">REAL-TIME</text>
+    <text x="1198" y="302" class="h">WebSocket</text>
+    <text x="1198" y="324" class="s">/iot/ws/</text>
+    <text x="1198" y="344" class="s">subdivisions/{code}</text>
+  </g>
+
+  <text x="40" y="40" class="k" style="fill:#94A3B8">PHASOR · REQUEST &amp; DATA PLANES</text>
+</svg>

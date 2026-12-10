@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="t">
+  <title id="t">PHASOR quickstart: docker compose up, seed demo data, open the API docs</title>
+  <style>
+    text { font: 15px 'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace; }
+    .p  { fill: #10B981; } .c { fill: #F8FAFC; } .o { fill: #94A3B8; } .ok { fill: #6EE7B7; } .b { fill: #93C5FD; }
+    .l  { animation-duration: 9s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+    /* each line appears at its own point in a 9s loop, then all clear together */
+    .l1 { animation-name: s1; } .l2 { animation-name: s2; } .l3 { animation-name: s3; } .l4 { animation-name: s4; }
+    .l5 { animation-name: s5; } .l6 { animation-name: s6; } .l7 { animation-name: s7; } .l8 { animation-name: s8; }
+    @keyframes s1 { 0%  { opacity: 0; } 3%  { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s2 { 0%,12% { opacity: 0; } 13% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s3 { 0%,20% { opacity: 0; } 21% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s4 { 0%,30% { opacity: 0; } 31% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s5 { 0%,42% { opacity: 0; } 43% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s6 { 0%,52% { opacity: 0; } 53% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s7 { 0%,62% { opacity: 0; } 63% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s8 { 0%,72% { opacity: 0; } 73% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .cur { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .l { animation: none; } .cur { animation: none; } }
+  </style>
+  <rect width="880" height="340" rx="14" fill="#0B1120" stroke="#1E293B"/>
+  <rect width="880" height="40" rx="14" fill="#111827"/>
+  <rect y="26" width="880" height="14" fill="#111827"/>
+  <circle cx="24" cy="20" r="6" fill="#DC2626"/><circle cx="44" cy="20" r="6" fill="#D97706"/><circle cx="64" cy="20" r="6" fill="#059669"/>
+  <text x="440" y="25" text-anchor="middle" class="o" style="font-size:13px">phasor — zsh</text>
+
+  <g transform="translate(28 78)">
+    <text class="l l1" y="0"><tspan class="p">❯</tspan><tspan class="c"> docker compose up -d --build</tspan></text>
+    <text class="l l2" y="30"><tspan class="ok">  ✔ timescaledb</tspan><tspan class="o">  healthy   :5444</tspan></text>
+    <text class="l l3" y="54"><tspan class="ok">  ✔ redis</tspan><tspan class="o">        healthy   :6389</tspan></text>
+    <text class="l l4" y="78"><tspan class="ok">  ✔ api · ml-worker</tspan><tspan class="o"> alembic upgrade head → 0003</tspan></text>
+    <text class="l l5" y="118"><tspan class="p">❯</tspan><tspan class="c"> docker compose exec api python -m app.seed.demo_seeder</tspan></text>
+    <text class="l l6" y="148"><tspan class="o">  Seed result: </tspan><tspan class="b">{'status': 'seeded', 'scoring': …}</tspan></text>
+    <text class="l l7" y="188"><tspan class="p">❯</tspan><tspan class="c"> open http://localhost:8088/docs</tspan></text>
+    <text class="l l8" y="218"><tspan class="ok">  ⚡ PHASOR GridPulse DT</tspan><tspan class="o"> · Swagger UI ready · /api/v1</tspan></text>
+    <rect class="cur" x="0" y="236" width="9" height="18" fill="#10B981"/>
+  </g>
+</svg>
