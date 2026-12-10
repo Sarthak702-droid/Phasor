@@ -14,7 +14,6 @@ from app.db.models import (
     IoTAlertEvent,
     MaintenanceLog,
     RepairVendor,
-    RiskPrediction,
     Subdivision,
     UserAccount,
 )
@@ -23,7 +22,6 @@ from app.db.session import SyncSessionLocal
 from app.modules.auth.service import AuthService
 from app.modules.nlp.service import nlp_service
 from app.modules.risk_ml.service import RiskScoringService
-
 
 FEEDER_ROUTES_WKT = {
     "Patia-F04": "LINESTRING(85.8120 20.3480, 85.8180 20.3540, 85.8195 20.3552, 85.8220 20.3510, 85.8275 20.3595)",

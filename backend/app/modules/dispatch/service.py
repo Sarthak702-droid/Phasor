@@ -1,13 +1,13 @@
-from datetime import UTC, datetime
-from pathlib import Path
 import time
-from typing import Any
 import urllib.parse
 import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 from fastapi import HTTPException, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlalchemy import desc, select, text
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -46,6 +46,14 @@ ODIA_PLAYBOOK_PREFIX = {
     "phase_unbalance": "R-Y-B ଫେଜ୍ କରେଣ୍ଟ୍ ମାପି ଅଧିକ ଲୋଡ୍ ଥିବା ଫେଜ୍ କୁ ବାଲାନ୍ସ କରନ୍ତୁ",
     "jumper_loose": "ଗରମ କିମ୍ବା ଢିଲା ଜମ୍ପର୍ ଓ ପି.ଜି. କ୍ଲାମ୍ପ ଟାଇଟ୍ କରନ୍ତୁ",
 }
+
+
+def _max_unbalance_pct(snapshot: dict[str, Any] | None) -> float:
+    """Peak phase unbalance in percent from either the v1 or the v2 (IEEE physics) feature snapshot."""
+    snap = snapshot or {}
+    if snap.get("max_unbalance_30d") is not None:
+        return float(snap["max_unbalance_30d"])
+    return float(snap.get("unbalance_idx_p95_30d") or 0.0) * 100.0
 
 
 class DispatchService:
@@ -253,7 +261,7 @@ class DispatchService:
         checklist, spares = generate_smart_checklist(
             fault_categories=all_cats,
             shap_drivers=asset["shap_drivers"] or [],
-            max_unbalance_pct=float(feat_snap.get("max_unbalance_30d", 0.0)),
+            max_unbalance_pct=_max_unbalance_pct(feat_snap),
         )
 
         last_seen = await redis_manager.get_iot_last_seen(str(dt_id))
@@ -349,7 +357,7 @@ class DispatchService:
         checklist, spares = generate_smart_checklist(
             fault_categories=cats,
             shap_drivers=pred.shap_drivers if pred else [],
-            max_unbalance_pct=float((pred.feature_snapshot or {}).get("max_unbalance_30d", 0.0)) if pred else 0.0,
+            max_unbalance_pct=_max_unbalance_pct(pred.feature_snapshot if pred else None),
         )
         if req.custom_checklist:
             checklist = req.custom_checklist

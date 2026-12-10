@@ -1,0 +1,186 @@
+{
+  "model_version": "phasor-risk-v2-20261210120505",
+  "trained_at": "2026-12-10T12:05:05.486282+00:00",
+  "training_rows": 2400,
+  "holdout_rows": 600,
+  "simulated_rows": 3000,
+  "field_ground_truth_rows": 0,
+  "failure_events_30d": 233,
+  "censored_ratio_90d": 0.8387,
+  "holdout_30d": {
+    "roc_auc": 0.9602,
+    "pr_auc": 0.762,
+    "brier": 0.0336,
+    "positive_rate": 0.0783
+  },
+  "holdout_90d": {
+    "roc_auc": 0.9338,
+    "pr_auc": 0.8033,
+    "brier": 0.067,
+    "positive_rate": 0.1667
+  },
+  "oracle_true_hazard_auc_30d": 0.9796,
+  "rusboost_auc_30d": 0.9443,
+  "recall_at_top_10_pct": 0.766,
+  "baseline_age_recall_at_10_pct": 0.1064,
+  "lift_at_10_pct": 7.66,
+  "lift_vs_age_baseline_at_10_pct": 7.2,
+  "threshold_rule_comparison": {
+    "rule_recall": 0.9574,
+    "rule_false_alarms": 301,
+    "model_false_alarms_at_same_recall": 83,
+    "false_alarm_reduction_pct": 72.4
+  },
+  "lift_curve": [
+    {
+      "top_pct": 10,
+      "phasor_cum_recall": 0.766,
+      "age_baseline_cum_recall": 0.1064,
+      "lift": 7.66
+    },
+    {
+      "top_pct": 20,
+      "phasor_cum_recall": 0.9362,
+      "age_baseline_cum_recall": 0.234,
+      "lift": 4.68
+    },
+    {
+      "top_pct": 30,
+      "phasor_cum_recall": 0.9574,
+      "age_baseline_cum_recall": 0.3617,
+      "lift": 3.19
+    },
+    {
+      "top_pct": 40,
+      "phasor_cum_recall": 0.9787,
+      "age_baseline_cum_recall": 0.4468,
+      "lift": 2.45
+    },
+    {
+      "top_pct": 50,
+      "phasor_cum_recall": 0.9787,
+      "age_baseline_cum_recall": 0.5957,
+      "lift": 1.96
+    },
+    {
+      "top_pct": 60,
+      "phasor_cum_recall": 0.9787,
+      "age_baseline_cum_recall": 0.7021,
+      "lift": 1.63
+    },
+    {
+      "top_pct": 70,
+      "phasor_cum_recall": 1.0,
+      "age_baseline_cum_recall": 0.7872,
+      "lift": 1.43
+    },
+    {
+      "top_pct": 80,
+      "phasor_cum_recall": 1.0,
+      "age_baseline_cum_recall": 0.8723,
+      "lift": 1.25
+    },
+    {
+      "top_pct": 90,
+      "phasor_cum_recall": 1.0,
+      "age_baseline_cum_recall": 0.8936,
+      "lift": 1.11
+    },
+    {
+      "top_pct": 100,
+      "phasor_cum_recall": 1.0,
+      "age_baseline_cum_recall": 1.0,
+      "lift": 1.0
+    }
+  ],
+  "cox_concordance_index_holdout": 0.8948,
+  "cox_coefficients": {
+    "aging_factor_30d": 0.8248,
+    "overload_hrs_85_30d": 0.5983,
+    "unbalance_idx_p95_30d": 0.1489,
+    "thermal_residual_c_7d": 0.3755,
+    "nlp_severity_max_90d": 0.4842,
+    "repeat_symptom_count_30d": 0.131,
+    "oil_leak_signals_60d": -0.0068,
+    "age_years": 0.158,
+    "vendor_repeat_failures": 0.1187,
+    "days_since_last_pm": 0.042
+  },
+  "iforest_contamination": 0.05,
+  "iforest_failure_rate_lift_in_flagged": 8.26,
+  "fault_signature_classifier": {
+    "dataset": "Kaggle Smart Grid Transformer Faults",
+    "n_train": 7260,
+    "n_test": 1816,
+    "accuracy": 0.9559,
+    "macro_f1": 0.9558,
+    "binary_fault_auc": 0.9999,
+    "rusboost_binary_fault_auc": 0.9947
+  },
+  "unbalance_threshold_calibration": {
+    "available": true,
+    "dataset": "Kaggle 11kV/0.4kV Delta-Star Fault Simulation",
+    "fault_unbalance_threshold": 1.3699,
+    "auc": 0.7507,
+    "normal_p95_index": 1.4887
+  },
+  "weather_fault_multipliers": {
+    "Clear": 1.022,
+    "Rainy": 1.012,
+    "Snowy": 0.901,
+    "Thunderstorm": 1.05,
+    "Windstorm": 1.003
+  },
+  "feature_count": 41,
+  "top_features_by_gain": [
+    {
+      "feature": "aging_factor_30d",
+      "gain_pct": 22.99
+    },
+    {
+      "feature": "aging_factor_90d",
+      "gain_pct": 17.08
+    },
+    {
+      "feature": "thermal_residual_c_7d",
+      "gain_pct": 11.0
+    },
+    {
+      "feature": "oil_temp_max_c_30d",
+      "gain_pct": 4.14
+    },
+    {
+      "feature": "nlp_severity_max_90d",
+      "gain_pct": 3.42
+    },
+    {
+      "feature": "age_years",
+      "gain_pct": 3.06
+    },
+    {
+      "feature": "telemetry_coverage_days",
+      "gain_pct": 2.3
+    },
+    {
+      "feature": "unbalance_idx_mean_30d",
+      "gain_pct": 2.2
+    },
+    {
+      "feature": "unbalance_idx_p95_30d",
+      "gain_pct": 2.09
+    },
+    {
+      "feature": "days_since_last_pm",
+      "gain_pct": 2.09
+    },
+    {
+      "feature": "ambient_max_c_30d",
+      "gain_pct": 2.05
+    },
+    {
+      "feature": "overload_hrs_85_90d",
+      "gain_pct": 2.03
+    }
+  ],
+  "artifact_path": "/home/sarthaktripathy/Documents/Phasor/backend/artifacts/models/phasor-risk-v2-20261210120505.joblib"
+}

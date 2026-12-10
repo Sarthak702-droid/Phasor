@@ -1,0 +1,7 @@
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Models are trained inside the container (or on the shared phasor_models volume), never baked into the image.
+artifacts/models/*.joblib

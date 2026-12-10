@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, Query, Response, Upl
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
+from app.modules.auth.service import require_roles
 from app.modules.dispatch.schemas import (
     BatchFieldSyncRequest,
     DispatchCreateRequest,
@@ -59,7 +60,7 @@ async def get_localized_crew_brief(
     return await DispatchService.get_localized_crew_brief(db, dt_id, lang=lang)
 
 
-@router.post("/work-orders", response_model=WorkOrderOut, status_code=status.HTTP_201_CREATED)
+@router.post("/work-orders", response_model=WorkOrderOut, status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_roles("SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def dispatch_crew(
     body: DispatchCreateRequest,
     db: AsyncSession = Depends(get_db),
@@ -86,7 +87,7 @@ async def get_work_order_detail(
     return await DispatchService.get_work_order_detail(db, order_id)
 
 
-@router.post("/work-orders/{order_id}/cancel")
+@router.post("/work-orders/{order_id}/cancel", dependencies=[Depends(require_roles("SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def cancel_work_order(
     order_id: uuid.UUID,
     body: WorkOrderCancelRequest,
@@ -103,7 +104,7 @@ async def get_crew_pwa_assignments(
     return await DispatchService.get_crew_pwa_assignments(db, crew_id)
 
 
-@router.post("/field/sync")
+@router.post("/field/sync", dependencies=[Depends(require_roles("FIELD_LINEMAN", "SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def sync_field_work_order(
     body: FieldSyncRequest,
     response: Response,
@@ -115,7 +116,7 @@ async def sync_field_work_order(
     return payload
 
 
-@router.post("/field/sync-batch")
+@router.post("/field/sync-batch", dependencies=[Depends(require_roles("FIELD_LINEMAN", "SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def sync_field_batch(
     body: BatchFieldSyncRequest,
     db: AsyncSession = Depends(get_db),
@@ -123,7 +124,7 @@ async def sync_field_batch(
     return await DispatchService.sync_field_batch(db, body)
 
 
-@router.post("/field/photos", status_code=status.HTTP_201_CREATED)
+@router.post("/field/photos", status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_roles("FIELD_LINEMAN", "SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def upload_field_photo(
     order_id: uuid.UUID = Form(...),
     caption: str | None = Form(default=None),

@@ -63,10 +63,11 @@ class IoTTelemetryService:
         payload: IoTTelemetryPayload,
         authorization: str | None = None,
     ) -> dict[str, Any]:
-        # Split Auth M2M enforcement when Bearer token is presented
-        if authorization and authorization.lower().startswith("bearer "):
-            token = authorization.split(" ", 1)[1].strip()
-            AuthService.verify_iot_device_token(token, payload.iot_node_id)
+        # Split Auth M2M enforcement: a device token scoped to this node is mandatory.
+        if not authorization or not authorization.lower().startswith("bearer "):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing IoT device Bearer token")
+        token = authorization.split(" ", 1)[1].strip()
+        AuthService.verify_iot_device_token(token, payload.iot_node_id)
 
         # Redis Lua Token Bucket Rate Limiter (protects against boot-looping ESP32s)
         allowed, remaining = await TokenBucketRateLimiter.consume(

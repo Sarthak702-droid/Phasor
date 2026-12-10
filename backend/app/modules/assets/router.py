@@ -15,6 +15,7 @@ from app.modules.assets.schemas import (
     TransformerCreate,
 )
 from app.modules.assets.service import AssetsService
+from app.modules.auth.service import require_roles
 
 router = APIRouter(prefix="/assets", tags=["Assets & Spatial GIS"])
 
@@ -48,7 +49,7 @@ async def list_crews(
     return await AssetsService.list_crews(db, subdivision_code)
 
 
-@router.post("/transformers", status_code=status.HTTP_201_CREATED)
+@router.post("/transformers", status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_roles("DATA_ADMIN", "OPS_HEAD", "SUBDIV_ENGINEER"))])
 async def create_transformer(
     body: TransformerCreate,
     db: AsyncSession = Depends(get_db),
@@ -56,7 +57,7 @@ async def create_transformer(
     return await AssetsService.create_transformer(db, body)
 
 
-@router.patch("/transformers/{dt_id}/pair-iot")
+@router.patch("/transformers/{dt_id}/pair-iot", dependencies=[Depends(require_roles("DATA_ADMIN", "OPS_HEAD", "SUBDIV_ENGINEER"))])
 async def pair_iot_node(
     dt_id: uuid.UUID,
     body: PairIoTRequest,
@@ -65,7 +66,7 @@ async def pair_iot_node(
     return await AssetsService.pair_iot_node(db, dt_id, body.iot_node_id)
 
 
-@router.post("/transformers/{dt_id}/notes", status_code=status.HTTP_201_CREATED)
+@router.post("/transformers/{dt_id}/notes", status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_roles("FIELD_LINEMAN", "SUBDIV_ENGINEER", "OPS_HEAD", "DATA_ADMIN"))])
 async def add_engineer_note(
     dt_id: uuid.UUID,
     body: AddEngineerNoteRequest,
@@ -74,7 +75,7 @@ async def add_engineer_note(
     return await AssetsService.add_engineer_note(db, dt_id, body)
 
 
-@router.patch("/notes/{log_id}/resolve")
+@router.patch("/notes/{log_id}/resolve", dependencies=[Depends(require_roles("SUBDIV_ENGINEER", "OPS_HEAD"))])
 async def resolve_maintenance_note(
     log_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),

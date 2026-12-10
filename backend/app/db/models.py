@@ -382,6 +382,13 @@ class RiskPrediction(Base):
     est_avoided_cost_inr: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
     trigger_source: Mapped[str] = mapped_column(String(24), nullable=False, default="BATCH_ML")
     is_latest: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Spec §4.3 risk snapshot fields (migration 0004)
+    risk_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    risk_tier: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    hazard_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
+    estimated_days_to_failure: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    anomaly_flag: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    anomaly_score: Mapped[float | None] = mapped_column(Float, nullable=True)
 
     __table_args__ = (
         CheckConstraint("prob_30d BETWEEN 0 AND 1", name="ck_prob30"),

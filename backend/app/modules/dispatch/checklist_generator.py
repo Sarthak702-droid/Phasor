@@ -68,13 +68,13 @@ def generate_smart_checklist(
     # Infer categories from top SHAP drivers if no explicit work-note tag exists
     for drv in shap_drivers:
         feat = drv.get("feature", "")
-        if "oil_leak" in feat or "thermal_decoupling" in feat:
+        if "oil_leak" in feat or "thermal_decoupling" in feat or "thermal_residual" in feat:
             if "oil_leak" not in ordered_cats:
                 ordered_cats.append("oil_leak")
         elif "unbalance" in feat and max_unbalance_pct >= 18.0:
             if "phase_unbalance" not in ordered_cats:
                 ordered_cats.append("phase_unbalance")
-        elif "ht_fuse" in feat:
+        elif "ht_fuse" in feat or "fuse_trip" in feat:
             if "ht_fuse" not in ordered_cats:
                 ordered_cats.append("ht_fuse")
         elif "bushing" in feat:

@@ -5,13 +5,14 @@ from fastapi.responses import PlainTextResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
+from app.modules.auth.service import require_roles
 from app.modules.ingestion.schemas import IngestionJobOut, QuarantineRowOut
 from app.modules.ingestion.service import CSV_TEMPLATES, IngestionService
 
 router = APIRouter(prefix="/ingestion", tags=["Data Ingestion Studio"])
 
 
-@router.post("/preview/{source_type}")
+@router.post("/preview/{source_type}", dependencies=[Depends(require_roles("DATA_ADMIN", "OPS_HEAD", "SUBDIV_ENGINEER"))])
 async def preview_csv(
     source_type: str,
     file: UploadFile = File(...),
@@ -23,6 +24,7 @@ async def preview_csv(
     "/upload/{source_type}",
     response_model=IngestionJobOut,
     status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(require_roles("DATA_ADMIN", "OPS_HEAD", "SUBDIV_ENGINEER"))],
 )
 async def upload_csv(
     source_type: str,

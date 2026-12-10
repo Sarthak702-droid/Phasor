@@ -12,7 +12,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.db.models import AuditLog, UserAccount
-from app.db.session import get_db
 
 settings = get_settings()
 

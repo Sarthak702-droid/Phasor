@@ -70,7 +70,7 @@ async def issue_iot_device_token(
     }
 
 
-@router.get("/audit-logs")
+@router.get("/audit-logs", dependencies=[Depends(require_roles("DATA_ADMIN", "OPS_HEAD"))])
 async def list_audit_logs(
     entity_type: str | None = Query(default=None),
     entity_id: str | None = Query(default=None),

@@ -136,6 +136,44 @@ class RedisManager:
         channel = f"{self.IOT_PUBSUB_CHANNEL_PREFIX}{subdivision_code}"
         await r.publish(channel, orjson.dumps(payload).decode("utf-8"))
 
+    # ------------------------------------------------------------------ spec §4.3 global priority queue
+
+    @property
+    def priority_queue_key(self) -> str:
+        return settings.PRIORITY_QUEUE_KEY
+
+    @property
+    def priority_meta_key(self) -> str:
+        return f"{settings.PRIORITY_QUEUE_KEY}:meta"
+
+    async def sync_priority_queue(self, rows: list[dict[str, Any]], *, replace: bool) -> None:
+        """ZADD (dt_id, risk_score) for O(log N) Top-K reads; HSET carries the display payload."""
+        r = await self.connect()
+        pipe = r.pipeline(transaction=True)
+        if replace:
+            pipe.delete(self.priority_queue_key, self.priority_meta_key)
+        if rows:
+            pipe.zadd(self.priority_queue_key, {str(x["dt_id"]): float(x["risk_score"]) for x in rows})
+            pipe.hset(
+                self.priority_meta_key,
+                mapping={str(x["dt_id"]): orjson.dumps(x).decode("utf-8") for x in rows},
+            )
+        await pipe.execute()
+
+    async def get_priority_queue(self, limit: int, offset: int = 0) -> list[dict[str, Any]] | None:
+        r = await self.connect()
+        ranked = await r.zrevrange(self.priority_queue_key, offset, offset + max(limit - 1, 0), withscores=True)
+        if not ranked:
+            return None
+        raw = await r.hmget(self.priority_meta_key, [dt for dt, _ in ranked])
+        out: list[dict[str, Any]] = []
+        for i, ((dt_id, score), payload) in enumerate(zip(ranked, raw), start=offset + 1):
+            item = orjson.loads(payload) if payload else {"dt_id": dt_id}
+            item["risk_score"] = float(score)
+            item["rank"] = i
+            out.append(item)
+        return out
+
     async def enqueue_ml_job(self, job_type: str, payload: dict[str, Any]) -> str:
         r = await self.connect()
         msg_id = await r.xadd(

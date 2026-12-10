@@ -16,19 +16,32 @@ dependencies = [
     "redis>=5.2.0",
     "numpy>=1.26.0",
     "pandas>=2.2.0",
-    "scikit-learn>=1.5.0",
+    "pyarrow>=15.0.0",  # pandas 3 string dtype is Arrow-backed; needed to unpickle feature frames
+    "scikit-learn>=1.5.0,<1.10",  # pinned with imbalanced-learn; pickled bundles are version-bound
     "lightgbm>=4.5.0",
     "shap>=0.46.0",
     "lifelines>=0.30.0",
     "python-multipart>=0.0.12",
     "orjson>=3.10.0",
+    # --- AI/ML/Agentic layer (Phasor AI Build Spec) ---
+    "scipy>=1.13.0",
+    "joblib>=1.4.0",
+    "httpx>=0.27.0",
+    "pyod>=2.0.0",
+    "imbalanced-learn>=0.12.0",
+    "spacy>=3.7.0",
+    "torch>=2.3.0",  # CPU wheel: install from https://download.pytorch.org/whl/cpu (see Dockerfile)
+    "sentence-transformers>=3.0.0",
+    "pgvector>=0.3.0",
+    "psycopg-pool>=3.2.0",
+    "langgraph>=1.0.0",
+    "langgraph-checkpoint-postgres>=2.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.3.0",
     "pytest-asyncio>=0.24.0",
-    "httpx>=0.27.0",
     "ruff>=0.7.0",
 ]
 

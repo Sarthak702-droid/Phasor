@@ -1,16 +1,22 @@
-from datetime import UTC, datetime
 import json
 import time
-from typing import Any
 import uuid
+from datetime import UTC, datetime
+from typing import Any
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.db.models import Crew, DistributionTransformer, Feeder, MaintenanceLog, Subdivision
+from app.db.models import (
+    Crew,
+    DistributionTransformer,
+    Feeder,
+    MaintenanceLog,
+    Subdivision,
+)
 from app.db.redis_client import redis_manager
 from app.modules.assets.schemas import AddEngineerNoteRequest, TransformerCreate
 from app.modules.auth.service import AuditService

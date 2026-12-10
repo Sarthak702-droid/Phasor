@@ -319,9 +319,19 @@ async def test_iot_nodes_stream_history_breach_and_alerts(api_client):
     nodes = await api_client.get("/api/v1/iot/nodes?subdivision_code=BBSR-EAST")
     assert nodes.status_code == 200
     assert len(nodes.json()) >= 4
+    node = next(n for n in nodes.json() if n["iot_node_id"] == "ESP32-BBSR-089")
+
+    # Telemetry without a device token is rejected (no anonymous spoofing).
+    anon = await api_client.post("/api/v1/iot/telemetry", headers={"Authorization": ""},
+                                 json={"iot_node_id": "ESP32-BBSR-089", "load_kva": 1.0})
+    assert anon.status_code in (401, 422)
+    minted = await api_client.post("/api/v1/auth/iot-token", json={"dt_id": node["dt_id"], "ttl_days": 1})
+    assert minted.status_code == 200, minted.text
+    device = {"Authorization": f"Bearer {minted.json()['access_token']}"}
 
     res = await api_client.post(
         "/api/v1/iot/telemetry",
+        headers=device,
         json={
             "iot_node_id": "ESP32-BBSR-089",
             "load_kva": 285.0,  # 114% on 250 kVA unit -> severe breach!
